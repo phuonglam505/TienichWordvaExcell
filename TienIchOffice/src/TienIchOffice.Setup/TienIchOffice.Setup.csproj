@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TienIchOffice.Setup</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>portable</DebugType>
+    <!-- SetupMode: Suite (default), Word, Excel -->
+    <SetupMode Condition="'$(SetupMode)' == ''">Suite</SetupMode>
+    <SetupVersion Condition="'$(SetupVersion)' == ''">202612.10</SetupVersion>
+    <AssemblyName Condition="'$(SetupMode)' == 'Word'">CaiDat-TienIchWord-$(SetupVersion)-Setup</AssemblyName>
+    <AssemblyName Condition="'$(SetupMode)' == 'Excel'">CaiDat-TienIchExcel-$(SetupVersion)-Setup</AssemblyName>
+    <AssemblyName Condition="'$(SetupMode)' == 'Suite'">CaiDat-TienIchOffice-$(SetupVersion)-Setup</AssemblyName>
+    <ApplicationIcon Condition="'$(SetupMode)' == 'Word' AND Exists('..\..\assets\branding\TienIchWord.ico')">..\..\assets\branding\TienIchWord.ico</ApplicationIcon>
+    <ApplicationIcon Condition="'$(SetupMode)' == 'Excel' AND Exists('..\..\assets\branding\TienIchExcel.ico')">..\..\assets\branding\TienIchExcel.ico</ApplicationIcon>
+    <ApplicationIcon Condition="'$(SetupMode)' == 'Suite' AND Exists('..\..\assets\branding\TienIchWord.ico')">..\..\assets\branding\TienIchWord.ico</ApplicationIcon>
+    <DefineConstants Condition="'$(SetupMode)' == 'Word'">$(DefineConstants);SETUP_WORD</DefineConstants>
+    <DefineConstants Condition="'$(SetupMode)' == 'Excel'">$(DefineConstants);SETUP_EXCEL</DefineConstants>
+    <DefineConstants Condition="'$(SetupMode)' == 'Suite'">$(DefineConstants);SETUP_SUITE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <!-- Payloads embedded directly into single-file Setup EXE -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\TienIchOffice.Core\bin\$(Configuration)\net48\TienIchOffice.Core.dll"
+                      Condition="Exists('..\TienIchOffice.Core\bin\$(Configuration)\net48\TienIchOffice.Core.dll')"
+                      LogicalName="Payload.TienIchOffice.Core.dll" />
+    <EmbeddedResource Include="..\TienIchOffice.Updater\bin\$(Configuration)\net48\UpdateHelper.exe"
+                      Condition="Exists('..\TienIchOffice.Updater\bin\$(Configuration)\net48\UpdateHelper.exe')"
+                      LogicalName="Payload.UpdateHelper.exe" />
+    <EmbeddedResource Include="..\TienIchOffice.Word\bin\$(Configuration)\net48\TienIchWord.dll"
+                      Condition="('$(SetupMode)' == 'Word' OR '$(SetupMode)' == 'Suite') AND Exists('..\TienIchOffice.Word\bin\$(Configuration)\net48\TienIchWord.dll')"
+                      LogicalName="Payload.TienIchWord.dll" />
+    <EmbeddedResource Include="..\TienIchOffice.Excel\bin\$(Configuration)\net48\publish\TienIchExcel64-packed.xll"
+                      Condition="('$(SetupMode)' == 'Excel' OR '$(SetupMode)' == 'Suite') AND Exists('..\TienIchOffice.Excel\bin\$(Configuration)\net48\publish\TienIchExcel64-packed.xll')"
+                      LogicalName="Payload.TienIchExcel64.xll" />
+    <EmbeddedResource Include="..\TienIchOffice.Excel\bin\$(Configuration)\net48\publish\TienIchExcel-packed.xll"
+                      Condition="('$(SetupMode)' == 'Excel' OR '$(SetupMode)' == 'Suite') AND Exists('..\TienIchOffice.Excel\bin\$(Configuration)\net48\publish\TienIchExcel-packed.xll')"
+                      LogicalName="Payload.TienIchExcel32.xll" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="OnRibbonLoad" loadImage="LoadRibbonImage">
+  <ribbon>
+    <tabs>
+      <tab id="tabTienIchWord" label="Tiện ích Word">
+        <group id="grpWords" label="Đổi số thành chữ">
+          <menu id="mnuUnit" label="Đơn vị đọc số" size="large" image="mnuUnit"
+                screentip="Chọn đơn vị đọc số"
+                supertip="Chọn Chỉ đọc số, Đồng hoặc Đô la Mỹ. Nhớ riêng cho Word; không có tỷ giá hay quy đổi tiền.">
+            <toggleButton id="unit_number" label="Chỉ đọc số" tag="number" image="unit_number"
+                          onAction="OnUnit" getPressed="GetUnitPressed"
+                          screentip="Chỉ đọc số"
+                          supertip="Chọn đơn vị Chỉ đọc số. Chỉ đổi cách đọc tên tiền, không quy đổi tỷ giá." />
+            <toggleButton id="unit_dong" label="Đồng" tag="dong" image="unit_dong"
+                          onAction="OnUnit" getPressed="GetUnitPressed"
+                          screentip="Đồng"
+                          supertip="Chọn đơn vị Đồng. Chỉ đổi cách đọc tên tiền, không quy đổi tỷ giá." />
+            <toggleButton id="unit_usd" label="Đô la Mỹ" tag="usd" image="unit_usd"
+                          onAction="OnUnit" getPressed="GetUnitPressed"
+                          screentip="Đô la Mỹ"
+                          supertip="Chọn đơn vị Đô la Mỹ. Chỉ đổi cách đọc tên tiền, không quy đổi tỷ giá." />
+          </menu>
+          <button id="words_vi" label="Tiếng Việt" size="large" tag="vi" image="words_vi" onAction="OnNumber"
+                  screentip="Đọc số tiếng Việt"
+                  supertip="Bôi đen một số nguyên rồi bấm. Chèn phần chữ trong ngoặc ngay sau số gốc. Hỗ trợ ±999.999.999.999.999. Ctrl+Z để hoàn tác." />
+          <button id="words_en" label="Tiếng Anh" size="large" tag="en" image="words_en" onAction="OnNumber"
+                  screentip="Đọc số tiếng Anh"
+                  supertip="Bôi đen một số nguyên rồi bấm. Chèn phần chữ trong ngoặc ngay sau số gốc. Hỗ trợ ±999.999.999.999.999. Ctrl+Z để hoàn tác." />
+        </group>
+
+        <group id="grpText" label="Xử lý văn bản">
+          <button id="text_upper" label="CHỮ HOA" size="large" tag="upper" image="text_upper" onAction="OnText"
+                  screentip="CHỮ HOA"
+                  supertip="Đổi vùng chọn sang CHỮ HOA, giữ nguyên định dạng từng ký tự. Ctrl+Z để hoàn tác." />
+          <button id="text_lower" label="chữ thường" size="large" tag="lower" image="text_lower" onAction="OnText"
+                  screentip="chữ thường"
+                  supertip="Đổi vùng chọn sang chữ thường, giữ nguyên định dạng từng ký tự. Ctrl+Z để hoàn tác." />
+          <button id="text_sentence" label="Hoa đầu câu" size="large" tag="sentence" image="text_sentence" onAction="OnText"
+                  screentip="Hoa đầu câu"
+                  supertip="Viết hoa chữ cái đầu mỗi câu, giữ nguyên định dạng. Ctrl+Z để hoàn tác." />
+          <button id="text_title" label="Hoa đầu từ" size="large" tag="title" image="text_title" onAction="OnText"
+                  screentip="Hoa đầu từ"
+                  supertip="Viết hoa chữ cái đầu mỗi từ, giữ nguyên định dạng. Ctrl+Z để hoàn tác." />
+          <button id="text_clean" label="Làm sạch" size="large" tag="clean" image="text_clean" onAction="OnText"
+                  screentip="Làm sạch khoảng trắng"
+                  supertip="Bỏ khoảng trắng thừa/ẩn, giữ nguyên ngắt đoạn, tab và định dạng. Ctrl+Z để hoàn tác." />
+          <button id="btnNormalize" label="Chuẩn hóa văn bản" size="large" image="btnNormalize" onAction="OnNormalize"
+                  screentip="Chuẩn hóa văn bản"
+                  supertip="Chọn tối đa 100.000 ký tự rồi mở form. Tùy chọn khoảng trắng, dấu câu, dòng trống và nối dòng PDF. Có xem trước; Ctrl+Z hoàn tác." />
+          <button id="btnEncoding" label="Đổi bảng mã" size="large" image="btnEncoding" onAction="OnEncoding"
+                  screentip="Đổi bảng mã TCVN3/VNI"
+                  supertip="Chọn văn bản lỗi font, chọn nguồn TCVN3 hoặc VNI Windows rồi xem trước. Chuyển sang Unicode và phông Times New Roman. Ctrl+Z hoàn tác." />
+          <button id="btnDocumentFormat" label="Định dạng tài liệu" size="large" image="btnDocumentFormat" onAction="OnDocumentFormat"
+                  screentip="Định dạng tài liệu"
+                  supertip="Chọn phông, cỡ chữ, giãn dòng, thụt dòng đầu và tùy chọn lề. Áp dụng vùng chọn hoặc toàn bộ nội dung chính. Ctrl+Z hoàn tác." />
+        </group>
+
+        <group id="grpPayment" label="Thanh toán VietQR">
+          <button id="btnVietQR" label="Thanh toán VietQR" size="large" image="btnVietQR" onAction="OnVietQR"
+                  screentip="Thanh toán VietQR"
+                  supertip="Mở form, tìm nhanh ngân hàng, nhập tài khoản và xem trước QR trước khi chèn. Dữ liệu gửi img.vietqr.io. Ctrl+Z để gỡ ảnh vừa chèn." />
+        </group>
+
+        <group id="grpCodes" label="Mã vạch và QR">
+          <menu id="mnuCodes" label="Tạo mã" size="large" image="mnuCodes"
+                screentip="Tạo mã vạch hoặc QR"
+                supertip="Đặt con trỏ hoặc chọn nội dung, chọn loại mã, xem trước rồi chèn ảnh PNG độ phân giải cao. Ctrl+Z để hoàn tác.">
+            <button id="code_code128" label="Code 128" tag="code128" image="code_code128" onAction="OnCode"
+                    screentip="Code 128" supertip="Nhận ASCII 32–126, tối đa 80 ký tự." />
+            <button id="code_code39" label="Code 39" tag="code39" image="code_code39" onAction="OnCode"
+                    screentip="Code 39" supertip="Nhận chữ HOA A–Z, số và ký hiệu - . $ / + %." />
+            <button id="code_ean13" label="EAN-13" tag="ean13" image="code_ean13" onAction="OnCode"
+                    screentip="EAN-13" supertip="Nhận 12 chữ số hoặc 13 chữ số có số kiểm tra đúng." />
+            <button id="code_qr" label="QR tiếng Việt" tag="qr" image="code_qr" onAction="OnCode"
+                    screentip="QR tiếng Việt" supertip="Hỗ trợ tiếng Việt UTF-8 tối đa 2.000 byte." />
+          </menu>
+        </group>
+
+        <group id="grpTranslate" label="Dịch ngôn ngữ">
+          <button id="btnTranslate" label="Dịch vùng chọn" size="large" image="btnTranslate" onAction="OnTranslate"
+                  screentip="Dịch vùng chọn"
+                  supertip="Chọn tối đa 20.000 ký tự rồi bấm. Hỗ trợ MyMemory, Google web và Tự động dự phòng. Chèn bản dịch dưới đoạn gốc. Ctrl+Z hoàn tác." />
+          <button id="btnTranslationSettings" label="Cài đặt dịch" size="large" image="btnTranslationSettings" onAction="OnTranslationSettings"
+                  screentip="Cài đặt dịch"
+                  supertip="Chọn ngôn ngữ nguồn/đích, dịch vụ dịch và email MyMemory tùy chọn." />
+        </group>
+
+        <group id="grpAbout" label="Thông tin">
+          <button id="btnHealth" label="Kiểm tra add-in" size="large" image="btnHealth" onAction="OnHealth"
+                  screentip="Kiểm tra add-in"
+                  supertip="Xem phiên bản, trạng thái kết nối Word và xuất nhật ký mã lỗi kỹ thuật." />
+          <button id="btnGeneralSettings" label="Cài đặt add-in" size="large" image="btnGeneralSettings" onAction="OnGeneralSettings"
+                  screentip="Cài đặt add-in"
+                  supertip="Bật/tắt cảnh báo vùng chọn lớn và chế độ tự động kiểm tra cập nhật." />
+          <button id="btnCheckUpdates" getLabel="GetUpdateLabel" size="large" image="btnCheckUpdates" onAction="OnCheckUpdates"
+                  screentip="Kiểm tra cập nhật"
+                  supertip="Kiểm tra bản mới trên GitHub Releases, xem nội dung thay đổi, tải có xác thực SHA-256 và cập nhật tự động." />
+          <button id="btnAbout" label="Giới thiệu" size="large" image="btnAbout" onAction="OnAbout"
+                  screentip="Giới thiệu"
+                  supertip="Xem thông tin tác giả Hồ Phương Lâm, phiên bản và mã mời cà phê." />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TienIchOffice.Updater</RootNamespace>
+    <AssemblyName>UpdateHelper</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TienIchOffice.Core\TienIchOffice.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <!-- Embed Core DLL inside UpdateHelper.exe for single-file portability -->
+  <Target Name="EmbedCoreDll" BeforeTargets="PrepareForBuild">
+    <ItemGroup>
+      <EmbeddedResource Include="..\TienIchOffice.Core\bin\$(Configuration)\net48\TienIchOffice.Core.dll"
+                        Condition="Exists('..\TienIchOffice.Core\bin\$(Configuration)\net48\TienIchOffice.Core.dll')"
+                        LogicalName="Embedded.TienIchOffice.Core.dll" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,65 +1,64 @@
 # Tiện ích Word và Excel Việt Nam
 
-Bộ add-in miễn phí cho Microsoft Word và Excel bản desktop trên Windows. Phiên bản ổn định hiện tại: **202611.05**.
+Bộ add-in miễn phí phát triển đồng bộ trên nền **C# (.NET Framework 4.8)** cho **Microsoft Word** và **Microsoft Excel** bản Desktop trên Windows (32-bit & 64-bit).
 
-## Tải bộ cài và mã nguồn
+Phiên bản mới nhất: **2026.12.10 (`202612.10`)** — phát triển lại toàn diện từ nền tảng ổn định `v202611.05`, đồng bộ công nghệ C# (chuyển Excel từ VBA `.xlam` sang **Excel-DNA `.xll`** hiệu năng cao), nâng cấp giao diện DPI cao, xem trước VietQR trực tiếp và trình cập nhật mới.
 
-Các tệp phát hành riêng trong [GitHub Releases](https://github.com/phuonglam505/TienichWordvaExcell/releases/tag/addin). Bộ cài tự chứa add-in; gói mã nguồn được đóng riêng.
+> Xem chi tiết đầy đủ kèm hình ảnh tại **[Hướng dẫn sử dụng (HUONG-DAN.md)](docs/HUONG-DAN.md)** hoặc trang giới thiệu **[phuonglam.io.vn/tien-ich-office.html](https://phuonglam.io.vn/tien-ich-office.html)**.
 
-| Sản phẩm | Bộ cài | Mã nguồn |
+---
+
+## Tải bộ cài và mã nguồn (`v202612.10`)
+
+Tất cả tệp phát hành được đặt tại [GitHub Releases (`addin`)](https://github.com/phuonglam505/TienichWordvaExcell/releases/tag/addin).
+
+| Gói phát hành | Tệp tải về | Ghi chú |
 |---|---|---|
-| Word | [CaiDat-TienIchWord-202611.05-Setup.exe](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchWord-202611.05-Setup.exe) | [MaNguon-Word-v202611.05.zip](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/MaNguon-Word-v202611.05.zip) |
-| Excel | [CaiDat-TienIchExcel-202611.05-Setup.exe](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchExcel-202611.05-Setup.exe) | [MaNguon-TienIchExcel-v202611.05.zip](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/MaNguon-TienIchExcel-v202611.05.zip) |
+| **Bộ cài tổng hợp (Word + Excel)** | [CaiDat-TienIchOffice-202612.10-Setup.exe](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchOffice-202612.10-Setup.exe) | Khuyên dùng — tích chọn cài Word và/hoặc Excel |
+| **Add-in Word riêng** | [CaiDat-TienIchWord-202612.10-Setup.exe](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchWord-202612.10-Setup.exe) | COM Add-in C# (.NET 4.8) AnyCPU |
+| **Add-in Excel riêng** | [CaiDat-TienIchExcel-202612.10-Setup.exe](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchExcel-202612.10-Setup.exe) | Excel-DNA `.xll` (tự chọn 64-bit / 32-bit), 15 hàm UDF |
+| **Mã nguồn đầy đủ (.NET 4.8)** | [MaNguon-TienIchOffice-v202612.10.zip](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/MaNguon-TienIchOffice-v202612.10.zip) | Solution `TienIchOffice.sln` gồm Core, Word, Excel, Updater, Setup & Tests |
 
-## Tính năng chính
+---
 
-**Word:** đọc số thành chữ tiếng Việt/Anh; đổi kiểu chữ; làm sạch và chuẩn hóa văn bản; chuyển bảng mã TCVN3/VNI sang Unicode; định dạng tài liệu; tạo VietQR, QR và mã vạch; dịch vùng chọn; hoàn tác thao tác được hỗ trợ; kiểm tra cập nhật.
+## Giao diện thực tế
 
-**Excel:** đọc số thành chữ và công thức; dịch; tra cứu mã số thuế; chuyển địa chỉ hành chính cũ–mới; tách họ tên và làm sạch văn bản; tạo VietQR, QR và mã vạch; xem tỷ giá; đối chiếu hai bảng; xuất PDF hoặc in vùng chọn; hoàn tác thao tác được hỗ trợ.
+### Thanh Ribbon Microsoft Word
+![Thanh Ribbon Tiện ích Word](docs/screenshots/word-ribbon.png)
 
-Tên lệnh và bố trí có thể thay đổi theo phiên bản; rê chuột lên biểu tượng trên Ribbon để xem gợi ý.
+### Thanh Ribbon Microsoft Excel & 15 hàm công thức UDF (có IntelliSense)
+![Thanh Ribbon Tiện ích Excel](docs/screenshots/excel-ribbon.png)
 
-## Cài đặt
+### Tạo & xem trước VietQR trực tiếp · Bảng tỷ giá Vietcombank
+| Tạo & xem trước VietQR sắc nét | Bảng tỷ giá ngoại tệ Vietcombank |
+|---|---|
+| ![Thanh toán VietQR](docs/screenshots/vietqr-preview.png) | ![Bảng tỷ giá Vietcombank](docs/screenshots/currency-viewer.png) |
 
-![Các bước cài đặt](docs/images/install-flow.svg)
+---
 
-1. Tải bộ cài Word hoặc Excel từ bảng trên.
-2. Lưu tài liệu/sổ tính và đóng tất cả cửa sổ Word hoặc Excel.
-3. Chạy tệp EXE, chọn **Cài đặt / cập nhật** và chờ hoàn tất.
-4. Mở lại Office và dùng tab **Tiện ích Word** hoặc **Tiện ích Excel**.
+## Tính năng nổi bật
 
-Add-in cài cho tài khoản Windows hiện tại. Thường không cần quyền quản trị, không cần bật quyền truy cập mã VBA hay thay đổi thiết lập bảo mật Office.
+- **Microsoft Word**: Đổi số thành chữ tiếng Việt/Anh (3 đơn vị); đổi kiểu chữ & làm sạch giữ nguyên định dạng từng ký tự; chuẩn hóa văn bản & nối dòng PDF có xem trước; đổi bảng mã **TCVN3 / VNI Windows → Unicode** (UniKey, giữ GPL-2.0); định dạng tài liệu hành chính; tạo & xem trước VietQR, Code 128/39, EAN-13, QR tiếng Việt; dịch vùng chọn (MyMemory / Google web / Tự động); hoàn tác `Ctrl+Z`.
+- **Microsoft Excel**:
+  - **15 hàm công thức UDF gốc** có IntelliSense: `=DocSo`, `=DocSoEN`, `=DiaChiMoi`, `=DiaChiMoiTrangThai`, `=DiaChiMoiGoiY`, `=Dich`, `=DichTrangThai`, `=KiemTraCCCD`, `=CCCD_GioiTinh`, `=CCCD_NamSinh`, `=CCCD_TinhThanh`, `=BoDau`, `=LamSachText`, `=TachHoDem`, `=TachTen`.
+  - Bảng tỷ giá Vietcombank có ô tìm nhanh & sao chép 1 chạm; tra cứu MST (Thongtincongty.vn → dự phòng MaSoThue); đổi địa chỉ hành chính cũ–mới ngoại tuyến (dữ liệu 2026.10.8 + lịch sử 2024–2025); phân tích CCCD; tạo VietQR & mã vạch/QR; đối chiếu hai bảng (báo cáo chi tiết hoặc tô màu trực tiếp); xuất PDF & in vùng chọn; hoàn tác 20 bước.
+- **Cập nhật tự động & bộ cài thông minh**: Kiểm tra nền nhẹ mỗi 24 giờ (báo nhãn `Có bản mới!` trên Ribbon), xem ghi chú phát hành, tải có tốc độ & xác thực SHA-256; bộ cài tự nhận diện Office 32/64-bit và tự thay thế `.xlam` cũ của `v202611.05` sang `.xll`.
 
-**Chưa thấy tab?** Thoát rồi mở lại Office. Trong Excel, vào File → Options → Add-ins → Manage: Excel Add-ins → Go và bật tiện ích. Trong Word, vào File → Options → Add-ins → Manage: COM Add-ins → Go và bật Tiện ích Word Việt Nam. Nếu Office đã vô hiệu hóa add-in, chạy lại bộ cài để cài hoặc sửa.
+## Cài đặt nhanh
 
-## Cách dùng nhanh
+1. Tải bộ cài từ bảng trên (khuyên dùng **Bộ cài tổng hợp**).
+2. Lưu tài liệu/sổ tính và đóng hẳn Word/Excel.
+3. Chạy tệp `.exe`, bấm **Cài đặt / Cập nhật** rồi mở lại Office để dùng tab **Tiện ích Word** / **Tiện ích Excel**.
 
-- Trong Word, chọn số hoặc vùng văn bản rồi bấm lệnh.
-- Đổi bảng mã: chọn đúng TCVN3/VNI, xem trước rồi mới áp dụng.
-- VietQR: chọn ngân hàng và nhập số tài khoản; để trống số tiền nếu muốn người chuyển tự điền.
-- Dịch: chọn ngôn ngữ trong cài đặt; nên kiểm tra lại bản dịch.
-- Excel có thể dùng công thức `=DocSo(A1)` và `=DiaChiMoi(A1)`. Dấu phân cách tham số phụ thuộc cài đặt vùng của Excel.
-- Đối chiếu: chọn hai bảng/sheet và cột khóa. Xuất PDF/in: chọn vùng ô và xem trước.
-- Dùng Ctrl+Z cho các thao tác được add-in hỗ trợ hoàn tác.
+Xem hướng dẫn chi tiết từng tính năng tại **[docs/HUONG-DAN.md](docs/HUONG-DAN.md)**.
 
-## Cập nhật và gỡ bỏ
+## Yêu cầu hệ thống & Quyền riêng tư
 
-Mở **Giới thiệu** hoặc **Kiểm tra cập nhật** nếu nút có trong bản đang dùng, hoặc tải bộ cài mới tại [Releases](https://github.com/phuonglam505/TienichWordvaExcell/releases/tag/addin). Lưu tệp, đóng Word/Excel rồi chạy bộ cài. Để gỡ, đóng Office, chạy lại bộ cài và chọn **Gỡ khỏi Word/Excel**.
+- Microsoft Word / Excel bản Desktop trên Windows (32-bit hoặc 64-bit), .NET Framework 4.8 (có sẵn trên Windows 10/11). Không hỗ trợ Office Web, macOS, WPS hoặc ONLYOFFICE.
+- Các thao tác văn bản, đổi bảng mã, đọc số, CCCD, địa chỉ cũ–mới và đối chiếu bảng chạy **100% ngoại tuyến**. Chỉ các tính năng VietQR, tạo ảnh mã, dịch ngôn ngữ, tra MST, xem tỷ giá và kiểm tra cập nhật mới cần Internet.
 
-## Internet và dữ liệu
+## Mã nguồn, giấy phép & hỗ trợ
 
-Một số tính năng gọi dịch vụ bên ngoài: VietQR, tạo ảnh mã, dịch ngôn ngữ và tra cứu công khai như mã số thuế hoặc tỷ giá. Dữ liệu gửi đi tùy tính năng và nội dung được chọn. Không gửi tài liệu nhạy cảm nếu chưa được phép. Tỷ giá chỉ để tham khảo; thông tin mã số thuế/địa chỉ có thể chậm cập nhật và nên đối chiếu với cơ quan có thẩm quyền. Các thao tác văn bản cục bộ và đổi bảng mã không cần Internet.
-
-## Mã nguồn, giấy phép và hỗ trợ
-
-Tải riêng hai gói mã nguồn trong bảng phát hành. Word gồm giấy phép và thông tin thành phần bên thứ ba; xem các tệp `THAM-KHAO.md` và `THIRD-PARTY-NOTICE.md` trong gói tương ứng. Danh mục nguồn tham khảo không hàm ý các nhà cung cấp chứng thực sản phẩm.
-
-Báo lỗi tại [GitHub Issues](https://github.com/phuonglam505/TienichWordvaExcell/issues), kèm phiên bản, bản Office và các bước tái hiện; không gửi dữ liệu khách hàng hoặc tài liệu mật.
-
-## Yêu cầu
-
-Microsoft Word/Excel bản desktop trên Windows; add-in Word yêu cầu .NET Framework 4.x. Không dành cho Office web, macOS, WPS hoặc ONLYOFFICE. Một số tính năng cần Internet.
-
-## Phiên bản ổn định 202611.05
-
-Cả hai bộ cài và gói mã nguồn đang phát hành đều là **202611.05**. Tải tại [GitHub Releases](https://github.com/phuonglam505/TienichWordvaExcell/releases/tag/addin).
+- Mã nguồn C# nằm trong thư mục [`TienIchOffice/`](TienIchOffice) và tệp `MaNguon-TienIchOffice-v202612.10.zip`. Build & kiểm thử toàn bộ bằng 1 lệnh: `powershell -File TienIchOffice\scripts\build.ps1`.
+- Phần chuyển bảng mã UniKey giữ nguyên giấy phép **GPL-2.0-or-later** (`TienIchOffice/LICENSE-GPL-2.0.txt`).
+- Báo lỗi hoặc góp ý tại [GitHub Issues](https://github.com/phuonglam505/TienichWordvaExcell/issues) hoặc email `hophuonglam@outlook.com`.

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TienIchOffice.Core</RootNamespace>
+    <AssemblyName>TienIchOffice.Core</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\assets\data\embedded-rows.json.gz" LogicalName="TienIchOffice.Core.Data.embedded-rows.json.gz" />
+    <EmbeddedResource Include="..\..\assets\data\banks.tsv" LogicalName="TienIchOffice.Core.Data.banks.tsv" />
+    <EmbeddedResource Include="..\..\assets\branding\support-momo.png" LogicalName="TienIchOffice.Core.Branding.support-momo.png" />
+    <EmbeddedResource Include="..\..\assets\branding\TienIchWord-AboutHeader.png" LogicalName="TienIchOffice.Core.Branding.word-header.png" />
+    <EmbeddedResource Include="..\..\assets\branding\TienIchExcel-AboutHeader.png" LogicalName="TienIchOffice.Core.Branding.excel-header.png" />
+    <EmbeddedResource Include="..\..\assets\branding\TienIchOffice-VietNam-Logo-Ngang.png" LogicalName="TienIchOffice.Core.Branding.office-logo.png" />
+  </ItemGroup>
+</Project>

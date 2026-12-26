@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="Ribbon_Load" loadImage="LoadRibbonImage">
+  <ribbon>
+    <tabs>
+      <tab id="tabTienIchExcel" label="Tiện ích Excel">
+        <group id="grpDoiSo" label="Đổi số &amp;&amp; Tỷ giá">
+          <menu id="mnuNumberUnit" label="Đơn vị đọc số" size="large" image="mnuNumberUnit"
+                screentip="Chọn đơn vị cho DocSo và DocSoEN"
+                supertip="Chọn Chỉ đọc số, Đọc đồng hoặc Đọc đô la Mỹ cho nút bấm và công thức =DocSo(A1), =DocSoEN(A1).">
+            <toggleButton id="unitNumber" label="Chỉ đọc số" tag="number" image="unitNumber"
+                          onAction="Ribbon_SetUnit" getPressed="Ribbon_UnitPressed" />
+            <toggleButton id="unitDong" label="Đọc đồng" tag="dong" image="unitDong"
+                          onAction="Ribbon_SetUnit" getPressed="Ribbon_UnitPressed" />
+            <toggleButton id="unitUSD" label="Đọc đô la Mỹ" tag="usd" image="unitUSD"
+                          onAction="Ribbon_SetUnit" getPressed="Ribbon_UnitPressed" />
+          </menu>
+          <button id="btnNumVN" label="Đọc số VN" size="large" image="btnNumVN" onAction="Ribbon_NumToWordsVN"
+                  screentip="Đọc số thành chữ tiếng Việt"
+                  supertip="Chọn cột số, để trống cột bên phải. Công thức: =DocSo(ô_số, [đơn_vị]). Hỗ trợ Hoàn tác." />
+          <button id="btnNumEN" label="Đọc số EN" size="large" image="btnNumEN" onAction="Ribbon_NumToWordsEN"
+                  screentip="Đọc số thành chữ tiếng Anh"
+                  supertip="Chọn cột số, để trống cột bên phải. Công thức: =DocSoEN(ô_số, [đơn_vị]). Hỗ trợ Hoàn tác." />
+          <button id="btnViewRates" label="Xem tỷ giá" size="large" image="btnViewRates" onAction="Ribbon_ViewRates"
+                  screentip="Bảng tỷ giá Vietcombank"
+                  supertip="Mở bảng tỷ giá chính thức Vietcombank, tìm nhanh ngoại tệ và sao chép 1 chạm vào Excel." />
+        </group>
+
+        <group id="grpVanBan" label="Xử lý văn bản">
+          <menu id="mnuDoiCase" label="Đổi kiểu chữ" size="large" image="mnuDoiCase"
+                screentip="Chuyển kiểu chữ vùng đang chọn"
+                supertip="Chuyển trực tiếp các ô văn bản đang chọn sang HOA, thường, Hoa đầu câu hoặc Hoa đầu từ. Hỗ trợ Hoàn tác.">
+            <button id="btnInHoa" label="CHỮ HOA" image="btnInHoa" onAction="Ribbon_InHoa" />
+            <button id="btnInThuong" label="chữ thường" image="btnInThuong" onAction="Ribbon_InThuong" />
+            <button id="btnSentenceCase" label="Hoa đầu câu" image="btnSentenceCase" onAction="Ribbon_SentenceCase" />
+            <button id="btnDauMoiTu" label="Hoa đầu mỗi từ" image="btnDauMoiTu" onAction="Ribbon_DauMoiTu" />
+          </menu>
+          <button id="btnXoaDau" label="Bỏ dấu TV" size="large" image="btnXoaDau" onAction="Ribbon_XoaDauTV"
+                  screentip="Xóa dấu tiếng Việt"
+                  supertip="Chuyển tiếng Việt có dấu sang không dấu cho vùng chọn. Công thức: =BoDau(A1). Hỗ trợ Hoàn tác." />
+          <button id="btnClean" label="Làm sạch" size="large" image="btnClean" onAction="Ribbon_CleanText"
+                  screentip="Làm sạch khoảng trắng thừa"
+                  supertip="Xóa khoảng trắng thừa, tab, ký tự ẩn trong vùng chọn. Công thức: =LamSachText(A1). Hỗ trợ Hoàn tác." />
+          <button id="btnTachTen" label="Tách họ tên" size="large" image="btnTachTen" onAction="Ribbon_TachHoTen"
+                  screentip="Tách Họ đệm và Tên"
+                  supertip="Chọn cột họ tên, để trống 2 cột bên phải. Công thức: =TachHoDem(A1) và =TachTen(A1). Hỗ trợ Hoàn tác." />
+        </group>
+
+        <group id="grpTraCuu" label="Hành chính &amp;&amp; Tra cứu">
+          <button id="btnLookupMST" label="Tra cứu MST" size="large" image="btnLookupMST" onAction="Ribbon_LookupMST"
+                  screentip="Tra MST qua Thongtincongty.vn, dự phòng MaSoThue"
+                  supertip="Chọn cột MST (tối đa 100 ô), để trống 2 cột bên phải để điền Tên công ty và Địa chỉ thuế. Có tiến trình &amp; nút Dừng. Hỗ trợ Hoàn tác." />
+          <button id="btnCheckCCCD" label="Phân tích CCCD" size="large" image="btnCheckCCCD" onAction="Ribbon_CheckCCCD"
+                  screentip="Phân tích cấu trúc CCCD 12 số"
+                  supertip="Tách Giới tính, Năm sinh, Tỉnh/TP sang 3 cột trống bên phải. Công thức: =KiemTraCCCD, =CCCD_GioiTinh, =CCCD_NamSinh, =CCCD_TinhThanh." />
+          <button id="btnConvertAddress" label="Địa chỉ cũ → mới" size="large" image="btnConvertAddress" onAction="Ribbon_ConvertAddress"
+                  screentip="Đổi địa chỉ hành chính cũ sang mới (ngoại tuyến)"
+                  supertip="Chọn cột địa chỉ cũ để xuất báo cáo đối chiếu riêng. Công thức: =DiaChiMoi(A2), =DiaChiMoiTrangThai(A2), =DiaChiMoiGoiY(A2)." />
+        </group>
+
+        <group id="grpMaVach" label="VietQR &amp;&amp; Mã vạch">
+          <button id="btnVietQR" label="VietQR" size="large" image="btnVietQR" onAction="Ribbon_VietQR"
+                  screentip="Tạo mã thanh toán VietQR"
+                  supertip="Mở form tìm ngân hàng, xem trước QR và chèn vào ô đang chọn." />
+          <menu id="mnuBarcodes" label="Mã vạch / QR" size="large" image="mnuBarcodes"
+                screentip="Tạo mã vạch hoặc QR cho vùng chọn"
+                supertip="Chọn cột dữ liệu, để trống cột bên phải để chèn ảnh mã vạch/QR rõ nét.">
+            <button id="btnCode128" label="Code 128" image="btnCode128" onAction="Ribbon_Code128" />
+            <button id="btnCode39" label="Code 39" image="btnCode39" onAction="Ribbon_Code39" />
+            <button id="btnEAN13" label="EAN-13" image="btnEAN13" onAction="Ribbon_EAN13" />
+            <button id="btnQRCode" label="QR tiếng Việt" image="btnQRCode" onAction="Ribbon_QRCode" />
+          </menu>
+          <button id="btnClearBarcode" label="Xóa mã" size="large" image="btnClearBarcode" onAction="Ribbon_ClearBarcodes"
+                  screentip="Xóa ảnh mã trong vùng chọn"
+                  supertip="Chỉ xóa ảnh mã vạch/QR do tiện ích tạo trong các ô đang chọn; giữ nguyên ảnh khác." />
+        </group>
+
+        <group id="grpTranslate" label="Dịch ngôn ngữ">
+          <button id="btnTranslateSelection" label="Dịch ngôn ngữ" size="large" image="btnTranslateSelection" onAction="Ribbon_TranslateSelection"
+                  screentip="Dịch trực tiếp cột đang chọn"
+                  supertip="Chọn cột văn bản (tối đa 100 ô, tổng 5.000 ký tự), để trống cột bên phải. Công thức: =Dich(A2), =DichTrangThai(A2). Hỗ trợ Hoàn tác." />
+          <button id="btnTranslationSettings" label="Cài đặt dịch" size="large" image="btnTranslationSettings" onAction="Ribbon_TranslationSettings"
+                  screentip="Cài đặt ngôn ngữ và dịch vụ dịch"
+                  supertip="Chọn ngôn ngữ nguồn/đích, dịch vụ Tự động/MyMemory/Google web và email MyMemory tùy chọn." />
+        </group>
+
+        <group id="grpTools" label="Công cụ dữ liệu">
+          <button id="btnCompareTables" label="Đối chiếu hai bảng" size="large" image="btnCompareTables" onAction="Ribbon_CompareTables"
+                  screentip="Đối chiếu hai bảng theo khóa hoặc tô màu chênh lệch"
+                  supertip="So sánh hai bảng theo cột khóa (xuất báo cáo chi tiết) hoặc tô màu ô khác biệt trực tiếp giữa hai vùng." />
+          <button id="btnExportPDF" label="Xuất PDF vùng chọn" size="large" image="btnExportPDF" onAction="Ribbon_ExportSelectionPDF"
+                  screentip="Xuất vùng đang chọn thành PDF"
+                  supertip="Xuất gọn đúng vùng ô đang chọn (vừa 1 trang ngang), tự động khôi phục thiết lập Page Layout." />
+          <button id="btnPrintSelection" label="In vùng chọn" size="large" image="btnPrintSelection" onAction="Ribbon_PrintSelection"
+                  screentip="Xem trước và in vùng đang chọn"
+                  supertip="Mở bản xem trước in cho đúng vùng đang chọn (vừa 1 trang ngang), tự động khôi phục thiết lập in sau khi đóng." />
+        </group>
+
+        <group id="grpUndo" label="Hoàn tác">
+          <button id="btnUndoAddin" label="Hoàn tác" size="large" image="btnUndoAddin" onAction="Ribbon_Undo"
+                  screentip="Hoàn tác thao tác gần nhất của tiện ích"
+                  supertip="Lưu tối đa 20 thao tác trong phiên Excel: đổi chữ, làm sạch, tách tên, đọc số, CCCD, MST, dịch và tô màu đối chiếu." />
+        </group>
+
+        <group id="grpAbout" label="Thông tin">
+          <button id="btnHealth" label="Kiểm tra add-in" size="large" image="btnHealth" onAction="Ribbon_Health"
+                  screentip="Kiểm tra tình trạng add-in"
+                  supertip="Xem phiên bản, kiến trúc Excel và xuất nhật ký mã lỗi kỹ thuật." />
+          <button id="btnGeneralSettings" label="Cài đặt" size="large" image="btnGeneralSettings" onAction="Ribbon_GeneralSettings"
+                  screentip="Cài đặt add-in Excel"
+                  supertip="Cấu hình cảnh báo vùng chọn lớn và chế độ tự động kiểm tra cập nhật." />
+          <button id="btnCheckUpdates" getLabel="Ribbon_UpdateLabel" size="large" image="btnCheckUpdates" onAction="Ribbon_CheckUpdates"
+                  screentip="Kiểm tra bản cập nhật mới"
+                  supertip="Kiểm tra phiên bản mới trên GitHub Releases, xác thực SHA-256 và cập nhật tự động." />
+          <button id="btnAbout" label="Giới thiệu" size="large" image="btnAbout" onAction="Ribbon_About"
+                  screentip="Giới thiệu Tiện ích Excel"
+                  supertip="Thông tin tác giả Hồ Phương Lâm, phiên bản và mã mời cà phê." />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

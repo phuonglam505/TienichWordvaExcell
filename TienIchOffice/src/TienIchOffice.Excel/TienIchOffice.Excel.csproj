@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TienIchExcel</RootNamespace>
+    <AssemblyName>TienIchExcel</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>portable</DebugType>
+    <!-- Excel-DNA packing configuration -->
+    <ExcelDnaCreate32BitAddIn>true</ExcelDnaCreate32BitAddIn>
+    <ExcelDnaCreate64BitAddIn>true</ExcelDnaCreate64BitAddIn>
+    <ExcelAddInName>TienIchExcel</ExcelAddInName>
+    <ExcelAddInFileName>TienIchExcel</ExcelAddInFileName>
+    <ExcelAddInExplicitExports>true</ExcelAddInExplicitExports>
+    <ExcelAddInExplicitRegistration>false</ExcelAddInExplicitRegistration>
+    <ExcelDnaPack>true</ExcelDnaPack>
+    <ExcelAddInInclude>TienIchOffice.Core.dll;ExcelDna.IntelliSense.dll</ExcelAddInInclude>
+    <ExcelDnaPackManagedDependencies>true</ExcelDnaPackManagedDependencies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="ExcelDna.AddIn" Version="1.9.0" />
+    <PackageReference Include="ExcelDna.IntelliSense" Version="1.9.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TienIchOffice.Core\TienIchOffice.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="ribbon.xml" LogicalName="TienIchExcel.ribbon.xml" />
+    <EmbeddedResource Include="..\..\assets\icons\excel\*.png" LogicalName="TienIchExcel.icons.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\assets\icons\word\btnHealth.png" LogicalName="TienIchExcel.icons.btnHealth.png" />
+    <EmbeddedResource Include="..\..\assets\icons\word\btnGeneralSettings.png" LogicalName="TienIchExcel.icons.btnGeneralSettings.png" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+bin/
+obj/
+dist/
+.vs/
+*.user
+*.suo
+*.tmp
+*.log
+*.xll
+*.dna
+!src/TienIchOffice.Excel/*.dna
+packages/
+TestResults/
