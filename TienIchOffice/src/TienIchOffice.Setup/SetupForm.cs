@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Cai dat Tien Ich Office Viet Nam")]
-[assembly: AssemblyDescription("Trinh cai dat Tien ich Word va Excel Viet Nam, phien ban 2026.12.10")]
+[assembly: AssemblyDescription("Trinh cai dat Tien ich Word va Excel Viet Nam, phien ban 2027.01.01")]
 [assembly: AssemblyCompany("Ho Phuong Lam")]
 [assembly: AssemblyProduct("Tien Ich Office Viet Nam")]
 [assembly: AssemblyVersion("4.0.0.0")]

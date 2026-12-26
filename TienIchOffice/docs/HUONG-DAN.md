@@ -1,4 +1,4 @@
-# Hướng dẫn sử dụng Tiện ích Word & Excel Việt Nam (v2026.12.10)
+# Hướng dẫn sử dụng Tiện ích Word & Excel Việt Nam (v2027.01.01)
 
 Bộ add-in miễn phí phát triển đồng bộ trên nền **C# (.NET Framework 4.8)** cho **Microsoft Word** và **Microsoft Excel** bản Desktop trên Windows (32-bit & 64-bit).
 
@@ -9,9 +9,9 @@ Bộ add-in miễn phí phát triển đồng bộ trên nền **C# (.NET Framew
 ![Giao diện bộ cài Tiện ích Word & Excel Việt Nam](screenshots/setup-installer.png)
 
 ### Chọn bộ cài phù hợp
-- **Bộ cài tổng hợp** (`CaiDat-TienIchOffice-202612.10-Setup.exe`): Tích chọn cài Word, Excel hoặc cả hai cùng lúc (khuyên dùng).
-- **Bộ cài riêng Word** (`CaiDat-TienIchWord-202612.10-Setup.exe`): Chỉ cài COM Add-in cho Word.
-- **Bộ cài riêng Excel** (`CaiDat-TienIchExcel-202612.10-Setup.exe`): Chỉ cài XLL Add-in hiệu năng cao cho Excel (tự nhận diện Office 64-bit / 32-bit).
+- **Bộ cài tổng hợp** (`CaiDat-TienIchOffice-202701.01-Setup.exe`): Tích chọn cài Word, Excel hoặc cả hai cùng lúc (khuyên dùng).
+- **Bộ cài riêng Word** (`CaiDat-TienIchWord-202701.01-Setup.exe`): Chỉ cài COM Add-in cho Word.
+- **Bộ cài riêng Excel** (`CaiDat-TienIchExcel-202701.01-Setup.exe`): Chỉ cài XLL Add-in hiệu năng cao cho Excel (tự nhận diện Office 64-bit / 32-bit).
 
 ### Các bước cài đặt
 1. Lưu tài liệu / sổ tính và **đóng hẳn Microsoft Word & Excel** (bộ cài sẽ hiển thị trạng thái xanh *"Sẵn sàng cài đặt"* khi không còn tiến trình Office chạy nền).

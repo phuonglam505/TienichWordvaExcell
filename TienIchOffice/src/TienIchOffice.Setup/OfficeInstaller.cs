@@ -11,8 +11,8 @@ namespace TienIchOffice.Setup
 
     internal static class OfficeInstaller
     {
-        public const string Version = "202612.10";
-        public const string DisplayVersion = "2026.12.10";
+        public const string Version = "202701.01";
+        public const string DisplayVersion = "2027.01.01";
         public const string AssemblyVer = "4.0.0.0";
         public const string WordProgId = "HoPhuongLam.WordUtilities";
         public const string WordClsid = "{FFB307E9-CC8F-4C5F-9E72-948BE78B018A}";

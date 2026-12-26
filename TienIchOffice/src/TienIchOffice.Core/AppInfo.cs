@@ -24,8 +24,8 @@ namespace TienIchOffice.Core
         /// <summary>
         /// Release version in YYYYMM.DD format for full backward compatibility with v202611.05 clients.
         /// </summary>
-        public const string Version = "202612.10";
-        public const string DisplayVersion = "2026.12.10";
+        public const string Version = "202701.01";
+        public const string DisplayVersion = "2027.01.01";
         public const string AssemblyVersionString = "4.0.0.0";
         public const string Author = "Hồ Phương Lâm";
         public const string Email = "hophuonglam@outlook.com";

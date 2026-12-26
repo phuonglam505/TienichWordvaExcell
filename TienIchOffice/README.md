@@ -2,22 +2,22 @@
 
 Bộ add-in miễn phí phát triển đồng bộ trên nền **C# (.NET Framework 4.8)** cho **Microsoft Word** và **Microsoft Excel** bản Desktop trên Windows (32-bit & 64-bit).
 
-Phiên bản mới nhất: **2026.12.10 (`202612.10`)** — phát triển lại toàn diện từ nền tảng ổn định `v202611.05`, đồng bộ công nghệ C# (chuyển Excel từ VBA `.xlam` sang **Excel-DNA `.xll`** hiệu năng cao), nâng cấp giao diện DPI cao, xem trước VietQR trực tiếp và trình cập nhật mới.
+Phiên bản mới nhất: **2027.01.01 (`202701.01`)** — phát triển lại toàn diện từ nền tảng ổn định `v202611.05`, đồng bộ công nghệ C# (chuyển Excel từ VBA `.xlam` sang **Excel-DNA `.xll`** hiệu năng cao), nâng cấp giao diện DPI cao, xem trước VietQR trực tiếp và trình cập nhật mới.
 
 > Xem chi tiết đầy đủ kèm hình ảnh tại **[Hướng dẫn sử dụng (HUONG-DAN.md)](docs/HUONG-DAN.md)** hoặc trang giới thiệu **[phuonglam.io.vn/tien-ich-office.html](https://phuonglam.io.vn/tien-ich-office.html)**.
 
 ---
 
-## Tải bộ cài và mã nguồn (`v202612.10`)
+## Tải bộ cài và mã nguồn (`v202701.01`)
 
 Tất cả tệp phát hành được đặt tại [GitHub Releases (`addin`)](https://github.com/phuonglam505/TienichWordvaExcell/releases/tag/addin).
 
 | Gói phát hành | Tệp tải về | Ghi chú |
 |---|---|---|
-| **Bộ cài tổng hợp (Word + Excel)** | [CaiDat-TienIchOffice-202612.10-Setup.exe](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchOffice-202612.10-Setup.exe) | Khuyên dùng — tích chọn cài Word và/hoặc Excel |
-| **Add-in Word riêng** | [CaiDat-TienIchWord-202612.10-Setup.exe](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchWord-202612.10-Setup.exe) | COM Add-in C# (.NET 4.8) AnyCPU |
-| **Add-in Excel riêng** | [CaiDat-TienIchExcel-202612.10-Setup.exe](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchExcel-202612.10-Setup.exe) | Excel-DNA `.xll` (tự chọn 64-bit / 32-bit), 15 hàm UDF |
-| **Mã nguồn đầy đủ (.NET 4.8)** | [MaNguon-TienIchOffice-v202612.10.zip](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/MaNguon-TienIchOffice-v202612.10.zip) | Solution `TienIchOffice.sln` gồm Core, Word, Excel, Updater, Setup & Tests |
+| **Bộ cài tổng hợp (Word + Excel)** | [CaiDat-TienIchOffice-202701.01-Setup.exe](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchOffice-202701.01-Setup.exe) | Khuyên dùng — tích chọn cài Word và/hoặc Excel |
+| **Add-in Word riêng** | [CaiDat-TienIchWord-202701.01-Setup.exe](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchWord-202701.01-Setup.exe) | COM Add-in C# (.NET 4.8) AnyCPU |
+| **Add-in Excel riêng** | [CaiDat-TienIchExcel-202701.01-Setup.exe](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchExcel-202701.01-Setup.exe) | Excel-DNA `.xll` (tự chọn 64-bit / 32-bit), 15 hàm UDF |
+| **Mã nguồn đầy đủ (.NET 4.8)** | [MaNguon-TienIchOffice-v202701.01.zip](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/MaNguon-TienIchOffice-v202701.01.zip) | Solution `TienIchOffice.sln` gồm Core, Word, Excel, Updater, Setup & Tests |
 
 ---
 
@@ -59,6 +59,6 @@ Xem hướng dẫn chi tiết từng tính năng tại **[docs/HUONG-DAN.md](doc
 
 ## Mã nguồn, giấy phép & hỗ trợ
 
-- Mã nguồn C# nằm trong thư mục [`TienIchOffice/`](TienIchOffice) và tệp `MaNguon-TienIchOffice-v202612.10.zip`. Build & kiểm thử toàn bộ bằng 1 lệnh: `powershell -File TienIchOffice\scripts\build.ps1`.
+- Mã nguồn C# nằm trong thư mục [`TienIchOffice/`](TienIchOffice) và tệp `MaNguon-TienIchOffice-v202701.01.zip`. Build & kiểm thử toàn bộ bằng 1 lệnh: `powershell -File TienIchOffice\scripts\build.ps1`.
 - Phần chuyển bảng mã UniKey giữ nguyên giấy phép **GPL-2.0-or-later** (`TienIchOffice/LICENSE-GPL-2.0.txt`).
 - Báo lỗi hoặc góp ý tại [GitHub Issues](https://github.com/phuonglam505/TienichWordvaExcell/issues) hoặc email `hophuonglam@outlook.com`.

@@ -10,7 +10,7 @@
     <DebugType>portable</DebugType>
     <!-- SetupMode: Suite (default), Word, Excel -->
     <SetupMode Condition="'$(SetupMode)' == ''">Suite</SetupMode>
-    <SetupVersion Condition="'$(SetupVersion)' == ''">202612.10</SetupVersion>
+    <SetupVersion Condition="'$(SetupVersion)' == ''">202701.01</SetupVersion>
     <AssemblyName Condition="'$(SetupMode)' == 'Word'">CaiDat-TienIchWord-$(SetupVersion)-Setup</AssemblyName>
     <AssemblyName Condition="'$(SetupMode)' == 'Excel'">CaiDat-TienIchExcel-$(SetupVersion)-Setup</AssemblyName>
     <AssemblyName Condition="'$(SetupMode)' == 'Suite'">CaiDat-TienIchOffice-$(SetupVersion)-Setup</AssemblyName>

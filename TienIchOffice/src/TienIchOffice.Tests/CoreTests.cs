@@ -253,14 +253,14 @@ namespace TienIchOffice.Tests
         [Fact]
         public void Updates_NormalizeBothVersionFormatsAndValidateManifest()
         {
-            Assert.True(AppInfo.CompareVersions("202612.10", "202611.05") > 0);
-            Assert.Equal(0, AppInfo.CompareVersions("202612.10", "2026.12.10"));
-            Assert.Equal("2026.12.10", AppInfo.FormatDisplayVersion("202612.10"));
+            Assert.True(AppInfo.CompareVersions("202701.01", "202611.05") > 0);
+            Assert.Equal(0, AppInfo.CompareVersions("202701.01", "2027.01.01"));
+            Assert.Equal("2027.01.01", AppInfo.FormatDisplayVersion("202701.01"));
 
             string sha = new string('a', 64);
-            string json = "{\"wordVersion\":\"202612.10\",\"wordInstaller\":\"CaiDat-TienIchWord-202612.10-Setup.exe\",\"wordSha256\":\"" + sha + "\",\"wordNotes\":\"Nâng cấp giao diện mới\"}";
+            string json = "{\"wordVersion\":\"202701.01\",\"wordInstaller\":\"CaiDat-TienIchWord-202701.01-Setup.exe\",\"wordSha256\":\"" + sha + "\",\"wordNotes\":\"Nâng cấp giao diện mới\"}";
             var manifest = UpdateClient.ParseManifest(json, "word");
-            Assert.Equal("202612.10", manifest.LatestVersion);
+            Assert.Equal("202701.01", manifest.LatestVersion);
             Assert.Equal("Nâng cấp giao diện mới", manifest.ReleaseNotes);
             Assert.True(UpdateClient.IsNewerAvailable(manifest.LatestVersion, "202611.05"));
         }
