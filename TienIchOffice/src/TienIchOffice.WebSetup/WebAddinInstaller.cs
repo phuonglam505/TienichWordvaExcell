@@ -218,8 +218,9 @@ namespace TienIchOffice.WebSetup
                 ExtractZipSafe(payload, WpsAddonDir);
             }
 
-            UpsertWpsXmlEntry(Path.Combine(WpsAddonsRoot, "jsplugins.xml"));
-            UpsertWpsXmlEntry(Path.Combine(WpsAddonsRoot, "publish.xml"));
+            UpsertWpsXmlEntry(Path.Combine(WpsAddonsRoot, "jsplugins.xml"), "enable");
+            UpsertWpsXmlEntry(Path.Combine(WpsAddonsRoot, "publish.xml"), "enable_dev");
+            ResetWpsAuthCache();
 
             string xllNote = TryPatchExistingExcelXllForWps();
 
@@ -286,11 +287,27 @@ namespace TienIchOffice.WebSetup
                 }
                 RemoveWpsXmlEntry(Path.Combine(WpsAddonsRoot, "jsplugins.xml"));
                 RemoveWpsXmlEntry(Path.Combine(WpsAddonsRoot, "publish.xml"));
+                ResetWpsAuthCache();
             }
             return "Đã gỡ hoàn toàn Tiện ích Excel khỏi WPS Spreadsheets (giữ nguyên các add-in khác).";
         }
 
-        private static void UpsertWpsXmlEntry(string xmlPath)
+        /// <summary>
+        /// WPS Office 12 caches per-folder MD5 hashes and an integrity signature in authaddin.json.
+        /// When an add-in is updated or reinstalled, a stale authaddin.json causes MD5 mismatch and
+        /// locks "enable": false even after clicking Allow. Clearing authaddin.json while WPS is
+        /// closed lets WPS regenerate a clean authorization entry on next launch.
+        /// </summary>
+        private static void ResetWpsAuthCache()
+        {
+            foreach (string file in new[] { "authaddin.json", "authaddin.json.bak" })
+            {
+                string path = Path.Combine(WpsAddonsRoot, file);
+                try { if (File.Exists(path)) File.Delete(path); } catch { }
+            }
+        }
+
+        private static void UpsertWpsXmlEntry(string xmlPath, string enableValue)
         {
             XDocument doc;
             if (File.Exists(xmlPath))
@@ -321,7 +338,7 @@ namespace TienIchOffice.WebSetup
             doc.Root.Add(new XElement("jsplugin",
                 new XAttribute("name", WpsAddonName),
                 new XAttribute("type", "et"),
-                new XAttribute("enable", "enable"),
+                new XAttribute("enable", enableValue),
                 new XAttribute("url", "file://"),
                 new XAttribute("version", VersionCode)));
 

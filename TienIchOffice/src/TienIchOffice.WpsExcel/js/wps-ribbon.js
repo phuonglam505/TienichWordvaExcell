@@ -35,7 +35,9 @@
 
   function OnAddinLoad(ribbonUI) {
     if (root.wps) root.wps.ribbonUI = ribbonUI;
-    scheduleQuietUpdateCheck();
+    if (typeof setTimeout === 'function') {
+      setTimeout(scheduleQuietUpdateCheck, 1500);
+    }
     return true;
   }
 
