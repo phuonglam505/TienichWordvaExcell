@@ -117,9 +117,12 @@
           <button id="btnFormulas" label="HD Công thức" size="large" onAction="OnAction" getImage="GetImage"
                   screentip="Hướng dẫn sử dụng 15 công thức bảng tính"
                   supertip="Cách dùng: Bấm để xem cú pháp, tham số, ví dụ và chèn mẫu nhanh cho 15 hàm (=DOCSO, =DIACHIMOI, =KIEMTRACCCD, =BODAU, =DICH, =DICHTRANGTHAI...)." />
-          <button id="btnAbout" label="Giới thiệu" size="large" onAction="OnAction" getImage="GetImage"
+          <button id="btnCheckUpdates" getLabel="GetUpdateLabel" size="normal" onAction="OnAction" getImage="GetImage"
+                  screentip="Kiểm tra &amp; Tự động cập nhật"
+                  supertip="Kiểm tra bản phát hành mới trên GitHub (tự động kiểm tra ngầm mỗi 24 giờ và đổi nhãn thành Có bản mới! khi có bản cập nhật)." />
+          <button id="btnAbout" label="Giới thiệu" size="normal" onAction="OnAction" getImage="GetImage"
                   screentip="Thông tin Tiện ích Việt Nam"
-                  supertip="Xem phiên bản, tác giả Hồ Phương Lâm, liên kết website phuonglam505.github.io và mã nguồn GitHub." />
+                  supertip="Xem phiên bản, tác giả Hồ Phương Lâm, kiểm tra cập nhật, website phuonglam505.github.io và mã nguồn GitHub." />
         </group>
       </tab>
     </tabs>

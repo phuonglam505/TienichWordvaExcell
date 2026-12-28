@@ -17,9 +17,35 @@
     return root.TienIchWpsHost;
   }
 
+  function scheduleQuietUpdateCheck() {
+    const Core = getCore();
+    const Host = getHost();
+    if (!Core || !Core.UpdateService || !Host) return;
+    if (typeof fetch !== 'function') return;
+    try {
+      const cached = Host.getCachedUpdate();
+      if (cached && cached.checkedAt && (Date.now() - Number(cached.checkedAt)) < Core.UpdateService.CHECK_INTERVAL_MS) {
+        return;
+      }
+      Promise.resolve(Core.UpdateService.checkForUpdates('wps')).then(info => {
+        if (info) Host.saveUpdateState(info);
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
   function OnAddinLoad(ribbonUI) {
     if (root.wps) root.wps.ribbonUI = ribbonUI;
+    scheduleQuietUpdateCheck();
     return true;
+  }
+
+  function GetUpdateLabel() {
+    try {
+      const Host = getHost();
+      const cached = Host ? Host.getCachedUpdate() : null;
+      if (cached && cached.hasUpdate) return 'Có bản mới!';
+    } catch (_) {}
+    return 'Cập nhật';
   }
 
   function GetImage(control) {
@@ -228,6 +254,12 @@
         return;
       }
 
+      // Check for updates -> open About/Update panel & run live check
+      if (id === 'btnCheckUpdates') {
+        Host.openTaskPane('about', '', false, { checkUpdate: true });
+        return;
+      }
+
       // Open interactive TaskPane directly to the dedicated separated tab
       const tabMap = {
         btnUniKey: 'unikey',
@@ -248,11 +280,12 @@
 
   root.OnAddinLoad = OnAddinLoad;
   root.GetImage = GetImage;
+  root.GetUpdateLabel = GetUpdateLabel;
   root.GetEnabled = GetEnabled;
   root.GetVisible = GetVisible;
   root.OnAction = OnAction;
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { OnAddinLoad, GetImage, GetEnabled, GetVisible, OnAction };
+    module.exports = { OnAddinLoad, GetImage, GetUpdateLabel, GetEnabled, GetVisible, OnAction };
   }
 })(typeof self !== 'undefined' ? self : this);

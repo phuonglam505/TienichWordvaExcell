@@ -16,6 +16,9 @@ namespace TienIchOffice.WebSetup
 {
     internal sealed class WebSetupForm : Form
     {
+        [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr hwnd, int command);
+        [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr hwnd);
+
         readonly Label _lblEnv;
         readonly Label _lblHostState;
         readonly Label _lblStatus;
@@ -24,8 +27,12 @@ namespace TienIchOffice.WebSetup
         readonly Button _btnClose;
         readonly Timer _pollTimer;
 
-        public WebSetupForm()
+        bool _waitingForHostClose;
+        bool _autoFinished;
+
+        public WebSetupForm(bool waitForHost = false)
         {
+            _waitingForHostClose = waitForHost;
             Color accent = Color.FromArgb(24, 106, 59);
             bool isWps = WebAddinInstaller.Target == WebSetupTarget.Wps;
 
@@ -143,11 +150,54 @@ namespace TienIchOffice.WebSetup
             CancelButton = _btnClose;
 
             _pollTimer = new Timer { Interval = 1000 };
-            _pollTimer.Tick += (s, e) => UpdateHostState();
+            _pollTimer.Tick += (s, e) => OnPollTick();
             _pollTimer.Start();
             FormClosed += (s, e) => _pollTimer.Stop();
 
+            if (_waitingForHostClose)
+            {
+                EnterWaitMode();
+                Shown += (s, e) => BringForward();
+            }
+
             UpdateHostState();
+        }
+
+        void EnterWaitMode()
+        {
+            _waitingForHostClose = true;
+            _autoFinished = false;
+            _btnInstall.Enabled = false;
+            _btnUninstall.Enabled = false;
+            TopMost = true;
+            _lblStatus.Text = "ĐANG CHỜ ĐÓNG " + WebAddinInstaller.HostAppName.ToUpperInvariant() + " — KHÔNG ĐÓNG CỬA SỔ NÀY.\nHãy lưu bảng tính và đóng hẳn ứng dụng (kể cả biểu tượng dưới khay hệ thống), bộ cài sẽ tự động cập nhật ngay lập tức.";
+            _lblStatus.ForeColor = Color.FromArgb(154, 52, 18);
+        }
+
+        void OnPollTick()
+        {
+            UpdateHostState();
+            if (_waitingForHostClose && !_autoFinished && !WebAddinInstaller.IsHostRunning())
+            {
+                _autoFinished = true;
+                _waitingForHostClose = false;
+                TopMost = false;
+                _btnInstall.Enabled = true;
+                _btnUninstall.Enabled = true;
+                ExecuteInstall();
+                BringForward();
+            }
+        }
+
+        void BringForward()
+        {
+            WindowState = FormWindowState.Normal;
+            ShowInTaskbar = true;
+            Show();
+            BringToFront();
+            Activate();
+            ShowWindow(Handle, 9);
+            SetForegroundWindow(Handle);
         }
 
         static Panel MakeCard(int left, int top, int width, int height)
@@ -178,6 +228,21 @@ namespace TienIchOffice.WebSetup
 
         void ExecuteInstall()
         {
+            if (WebAddinInstaller.IsHostRunning())
+            {
+                var answer = MessageBox.Show(
+                    this,
+                    WebAddinInstaller.HostAppName + " đang chạy.\n\nBạn có muốn chuyển sang chế độ tự động chờ đóng ứng dụng rồi tự cập nhật ngay không?\n(Chỉ cần lưu tệp và đóng hẳn " + WebAddinInstaller.HostAppName + ", bộ cài sẽ tự chạy tiếp.)",
+                    "Chờ đóng " + WebAddinInstaller.HostAppName,
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Information);
+                if (answer == DialogResult.Yes)
+                {
+                    EnterWaitMode();
+                }
+                return;
+            }
+
             try
             {
                 string msg = WebAddinInstaller.Install();
@@ -211,6 +276,7 @@ namespace TienIchOffice.WebSetup
         [STAThread]
         static int Main(string[] args)
         {
+            bool waitMode = false;
             if (args != null && args.Length > 0)
             {
                 string first = args[0].Trim().ToLowerInvariant();
@@ -224,11 +290,15 @@ namespace TienIchOffice.WebSetup
                     try { WebAddinInstaller.Uninstall(); return 0; }
                     catch (Exception ex) { Console.Error.WriteLine(ex.Message); return 1; }
                 }
+                if (first == "--wait-for-wps" || first == "--wait-for-host" || first == "--wait-for-office")
+                {
+                    waitMode = true;
+                }
             }
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new WebSetupForm());
+            Application.Run(new WebSetupForm(waitMode));
             return 0;
         }
     }

@@ -115,3 +115,28 @@ test('TranslationService, CurrencyService, MstLookupService, CompareTablesEngine
   assert.equal(cmp.diffs.length, 1);
   assert.equal(cmp.onlyB.length, 1);
 });
+
+test('UpdateService: version comparison, latest.json manifest, and GitHub Releases fallback', () => {
+  assert.equal(Core.UpdateService.compareVersions('202702.01', '202701.01'), 1);
+  assert.equal(Core.UpdateService.compareVersions('2027.01.01', '202701.01'), 0);
+  assert.equal(Core.UpdateService.isNewerAvailable('202702.01', '202701.01'), true);
+  assert.equal(Core.UpdateService.isNewerAvailable('202701.01', '202701.01'), false);
+
+  const m = Core.UpdateService.parseManifest({
+    wpsVersion: '202702.01',
+    wpsInstaller: 'CaiDat-TienIchExcel-WPS-202702.01-Setup.exe',
+    wpsNotes: 'Bản cập nhật thử nghiệm'
+  }, 'wps');
+  assert.equal(m.hasUpdate, true);
+  assert.equal(m.displayLatest, '2027.02.01');
+  assert.ok(m.downloadUrl.endsWith('/CaiDat-TienIchExcel-WPS-202702.01-Setup.exe'));
+
+  const fb = Core.UpdateService.parseGitHubReleaseFallback({
+    name: 'Release 202702.01',
+    assets: [
+      { name: 'CaiDat-TienIchExcel-WPS-202702.01-Setup.exe', browser_download_url: 'https://example.com/wps.exe' }
+    ]
+  }, 'wps');
+  assert.equal(fb.hasUpdate, true);
+  assert.equal(fb.latestVersion, '202702.01');
+});

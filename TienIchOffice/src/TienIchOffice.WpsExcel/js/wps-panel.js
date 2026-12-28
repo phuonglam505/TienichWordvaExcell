@@ -12,6 +12,7 @@
     let tab = params.get('tab');
     let notice = params.get('notice');
     let err = params.get('err') === '1';
+    let checkUpdate = params.get('checkUpdate') === '1';
 
     try {
       const Host = window.TienIchWpsHost;
@@ -24,6 +25,7 @@
             notice = pending.notice;
             err = !!pending.err;
           }
+          if (pending.checkUpdate) checkUpdate = true;
         }
       }
     } catch (_) {}
@@ -31,6 +33,7 @@
     if (panelApi.syncPrefs) panelApi.syncPrefs();
     if (tab) panelApi.activateTab(tab);
     if (notice) panelApi.setStatus(notice, err);
+    if (checkUpdate && panelApi.runUpdateCheck) panelApi.runUpdateCheck();
   }
 
   function boot() {

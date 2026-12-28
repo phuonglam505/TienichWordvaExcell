@@ -5,6 +5,7 @@
 
   const UNDO_KEY = 'tienich_wps_undo_stack_v202701';
   const PREFS_KEY = 'tienich_excel_web_prefs_v202701';
+  const UPDATE_KEY = 'tienich_wps_update_state_v202701';
   const TP_ID_KEY = 'tienich_wps_taskpane_id';
   const TP_NAV_KEY = 'tienich_wps_taskpane_nav';
   const MAX_UNDO = 20;
@@ -228,10 +229,45 @@
     return href.replace(/[^/\\]+$/, '');
   }
 
-  function openTaskPane(tabId, notice, isError) {
+  function getCachedUpdate() {
+    try {
+      const raw = storageGet(UPDATE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveUpdateState(info) {
+    if (!info) return;
+    storageSet(UPDATE_KEY, JSON.stringify(info));
+    try {
+      const w = getWps();
+      if (w && w.ribbonUI && typeof w.ribbonUI.InvalidateControl === 'function') {
+        w.ribbonUI.InvalidateControl('btnCheckUpdates');
+      }
+    } catch (_) {}
+  }
+
+  function openExternalUrl(url) {
+    if (!url) return;
+    try {
+      const w = getWps();
+      if (w && w.OAAssist && typeof w.OAAssist.ShellExecute === 'function') {
+        w.OAAssist.ShellExecute(url);
+        return;
+      }
+    } catch (_) {}
+    if (typeof window !== 'undefined' && typeof window.open === 'function') {
+      window.open(url, '_blank');
+    }
+  }
+
+  function openTaskPane(tabId, notice, isError, extra) {
     const w = getWps();
     const tab = tabId || 'quick';
-    const payload = { tab: tab, notice: notice || '', err: !!isError, at: Date.now() };
+    const checkUpdate = !!(extra && extra.checkUpdate);
+    const payload = { tab: tab, notice: notice || '', err: !!isError, checkUpdate: checkUpdate, at: Date.now() };
     storageSet(TP_NAV_KEY, JSON.stringify(payload));
 
     const params = new URLSearchParams({ tab: tab });
@@ -239,6 +275,7 @@
       params.set('notice', notice);
       params.set('err', isError ? '1' : '0');
     }
+    if (checkUpdate) params.set('checkUpdate', '1');
     const url = getAddonBaseUrl() + 'panel.html#' + params.toString();
 
     if (!w) return url;
@@ -266,6 +303,9 @@
     hostLabel: 'WPS Spreadsheets',
     loadPrefs,
     savePrefs,
+    getCachedUpdate,
+    saveUpdateState,
+    openExternalUrl,
 
     async readSelectionMatrix() {
       const app = getEtApp();
@@ -499,6 +539,9 @@
     openTaskPane,
     loadPrefs,
     savePrefs,
+    getCachedUpdate,
+    saveUpdateState,
+    openExternalUrl,
     storageGet,
     storageSet,
     TP_NAV_KEY

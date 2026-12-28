@@ -166,11 +166,12 @@
     }
   };
 
-  function showToolWindow(tabId, notice, isError) {
+  function showToolWindow(tabId, notice, isError, checkUpdate) {
     const frameId = 'iframe_' + (Asc.plugin.guid || GUID);
-    const params = new URLSearchParams({ tab: tabId || 'quick' });
+    const params = new URLSearchParams({ tab: tabId || 'numbers' });
     if (notice) { params.set('notice', notice); params.set('err', isError ? '1' : '0'); }
-    try { localStorage.setItem('tienich_oo_open', JSON.stringify({ tab: tabId || 'quick', notice: notice || '', err: !!isError, at: Date.now() })); } catch (_) {}
+    if (checkUpdate) params.set('checkUpdate', '1');
+    try { localStorage.setItem('tienich_oo_open', JSON.stringify({ tab: tabId || 'numbers', notice: notice || '', err: !!isError, checkUpdate: !!checkUpdate, at: Date.now() })); } catch (_) {}
     const url = window.location.href.split('#')[0] + '#' + params.toString();
     const variation = {
       url: url,
@@ -266,6 +267,10 @@
         if (!inserted) showToolWindow('barcode', 'Ô đang chọn trống — hãy chọn ô có dữ liệu hoặc nhập nội dung tại đây.', true);
         return;
       }
+      if (id === 'btnCheckUpdates') {
+        showToolWindow('about', '', false, true);
+        return;
+      }
       if (id === 'btnUndoAddin') {
         await hostAdapter.undoLast();
         return;
@@ -307,6 +312,7 @@
       ['btnCompareTables', 'Đối chiếu bảng', 'Đối chiếu hai bảng theo cột khóa', false],
       ['btnUndoAddin', 'Hoàn tác', 'Hoàn tác thao tác gần nhất của tiện ích', true],
       ['btnFormulas', 'HD Công thức', 'Hướng dẫn sử dụng 15 công thức bảng tính', false],
+      ['btnCheckUpdates', 'Cập nhật', 'Kiểm tra bản cập nhật mới từ GitHub', false],
       ['btnAbout', 'Giới thiệu', 'Thông tin phiên bản & website', false]
     ];
     const items = defs.map(([id, text, hint, separator]) => ({
@@ -568,6 +574,7 @@
     let tab = params.get('tab');
     let notice = params.get('notice');
     let err = params.get('err') === '1';
+    let checkUpdate = params.get('checkUpdate') === '1';
     try {
       const raw = localStorage.getItem('tienich_oo_open');
       if (raw) {
@@ -576,6 +583,7 @@
           tab = tab || pending.tab;
           notice = notice || pending.notice;
           err = err || !!pending.err;
+          checkUpdate = checkUpdate || !!pending.checkUpdate;
         }
         localStorage.removeItem('tienich_oo_open');
       }
@@ -587,6 +595,7 @@
       }
       if (tab) panelApi.activateTab(tab);
       if (notice) panelApi.setStatus(notice, err);
+      if (checkUpdate && panelApi.runUpdateCheck) panelApi.runUpdateCheck();
     }
   }
 

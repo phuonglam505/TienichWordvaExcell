@@ -594,8 +594,20 @@
     </div>
   </section>
 
-  <!-- 13. GIỚI THIỆU -->
+  <!-- 13. GIỚI THIỆU & CẬP NHẬT -->
   <section class="pane" id="pane-about">
+    <div class="card">
+      <h2>Kiểm tra &amp; Tự động cập nhật</h2>
+      <div class="hint" id="lblUpdateState" style="color:var(--text)">
+        Phiên bản hiện tại: <b>v${TienIchCore.AppInfo.displayVersion}</b> (${TienIchCore.AppInfo.version}). Tự động kiểm tra ngầm mỗi 24 giờ.
+      </div>
+      <div id="lblUpdateNotes" class="formula-ex" style="display:none;margin-top:8px"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="btnCheckUpdateNow">Kiểm tra cập nhật</button>
+        <button class="btn btn-primary" id="btnDownloadUpdate" style="display:none">Tải &amp; Cập nhật ngay</button>
+      </div>
+    </div>
+
     <div class="card">
       <h2>${headerTitle} v${TienIchCore.AppInfo.displayVersion}</h2>
       <p class="hint" style="color:var(--text)">
@@ -1081,10 +1093,61 @@
       }));
     });
 
-    // 13. About -> shortcut to Formulas
+    // 13. About & Auto-Update checker
+    const hostKind = (host.hostLabel && host.hostLabel.indexOf('WPS') >= 0) ? 'wps' : 'onlyoffice';
+    let lastUpdateInfo = null;
+    const renderUpdateInfo = info => {
+      if (!info) return;
+      lastUpdateInfo = info;
+      const checkedStr = info.checkedAt ? new Date(info.checkedAt).toLocaleString('vi-VN') : '';
+      if (info.hasUpdate) {
+        $('lblUpdateState').innerHTML =
+          `<span class="badge" style="background:#fef3c7;color:#92400e">Có bản mới!</span> ` +
+          `<b>v${info.displayLatest}</b> (đang dùng v${info.displayCurrent})` +
+          (checkedStr ? `<br/><small style="color:var(--muted)">Kiểm tra lúc: ${checkedStr}</small>` : '');
+        $('btnDownloadUpdate').style.display = 'inline-flex';
+      } else {
+        $('lblUpdateState').innerHTML =
+          `<span class="badge">Mới nhất</span> Bạn đang dùng phiên bản mới nhất <b>v${info.displayCurrent}</b>.` +
+          (checkedStr ? `<br/><small style="color:var(--muted)">Kiểm tra lúc: ${checkedStr}</small>` : '');
+        $('btnDownloadUpdate').style.display = 'none';
+      }
+      if (info.notes) {
+        $('lblUpdateNotes').style.display = 'block';
+        $('lblUpdateNotes').innerHTML = `<b>Ghi chú phiên bản ${info.displayLatest}:</b> ${info.notes}`;
+      } else {
+        $('lblUpdateNotes').style.display = 'none';
+      }
+    };
+
+    if (host && typeof host.getCachedUpdate === 'function') {
+      const cached = host.getCachedUpdate();
+      if (cached) renderUpdateInfo(cached);
+    }
+
+    const runUpdateCheck = async () => runSafe('Kiểm tra cập nhật', async () => {
+      const info = await Core.UpdateService.checkForUpdates(hostKind);
+      if (host && typeof host.saveUpdateState === 'function') host.saveUpdateState(info);
+      renderUpdateInfo(info);
+      setStatus(info.hasUpdate
+        ? ('Có bản mới v' + info.displayLatest + ' — bấm Tải & Cập nhật ngay.')
+        : ('Bạn đang dùng phiên bản mới nhất (v' + info.displayCurrent + ').'));
+    });
+
+    $('btnCheckUpdateNow').addEventListener('click', runUpdateCheck);
+    $('btnDownloadUpdate').addEventListener('click', () => runSafe('Tải bộ cài bản mới', async () => {
+      if (!lastUpdateInfo || !lastUpdateInfo.downloadUrl) throw new Error('Chưa có liên kết tải cập nhật.');
+      if (host && typeof host.openExternalUrl === 'function') {
+        host.openExternalUrl(lastUpdateInfo.downloadUrl);
+      } else {
+        window.open(lastUpdateInfo.downloadUrl, '_blank');
+      }
+      setStatus('Đã mở tải xuống ' + lastUpdateInfo.installer + ' — chạy tệp tải về (hỗ trợ tự chờ đóng ứng dụng để cập nhật).');
+    }));
+
     $('btnGotoFormulas').addEventListener('click', () => activateTab('formulas'));
 
-    return { activateTab, setStatus, syncPrefs, prefs };
+    return { activateTab, setStatus, syncPrefs, runUpdateCheck, prefs };
   }
 
   root.TienIchPanel = { mountPanel, loadPrefs, savePrefs, FORMULA_DOCS, TAB_GUIDES };

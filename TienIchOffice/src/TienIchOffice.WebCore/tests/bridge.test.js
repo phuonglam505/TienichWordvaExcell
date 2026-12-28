@@ -167,7 +167,12 @@ test('WPS Ribbon: number reading, text transform, split name, CCCD, undo, PDF, p
   const env = createMockWpsEnv();
   const { sandbox, app, sheet1, sheets, exportedPdfs } = env;
 
-  assert.equal(sandbox.OnAddinLoad({}), true);
+  let invalidatedControl = '';
+  assert.equal(sandbox.OnAddinLoad({ InvalidateControl: id => { invalidatedControl = id; } }), true);
+  assert.equal(sandbox.GetUpdateLabel(), 'Cập nhật');
+  sandbox.TienIchWpsHost.saveUpdateState({ hasUpdate: true, latestVersion: '202702.01', checkedAt: Date.now() });
+  assert.equal(sandbox.GetUpdateLabel(), 'Có bản mới!');
+  assert.equal(invalidatedControl, 'btnCheckUpdates');
   assert.equal(sandbox.GetImage({ Id: 'btnVietQR' }), 'images/btnVietQR.png');
   assert.equal(sandbox.GetImage({ Id: 'btnUniKey' }), 'images/mnuDoiCase.png');
 
@@ -270,6 +275,8 @@ test('WPS Ribbon: number reading, text transform, split name, CCCD, undo, PDF, p
   assert.match(env.getLastTaskPaneUrl(), /panel\.html#tab=unikey/);
   await sandbox.OnAction({ Id: 'btnFormulas' });
   assert.match(env.getLastTaskPaneUrl(), /panel\.html#tab=formulas/);
+  await sandbox.OnAction({ Id: 'btnCheckUpdates' });
+  assert.match(env.getLastTaskPaneUrl(), /panel\.html#tab=about&checkUpdate=1/);
 
   // 7. Create formatted report sheet with unique naming
   const name1 = await sandbox.TienIchWpsHost.hostAdapter.createReportSheet('DoiChieu', ['A', 'B'], [['x', 'y']]);
@@ -376,11 +383,11 @@ test('ONLYOFFICE staged plugin: config.json, Ribbon icons, and all 13 offline UD
   // Trigger ONLYOFFICE plugin init
   sandbox.window.Asc.plugin.init();
 
-  // Verify Ribbon tab & all 18 button icons exist in staged folder
+  // Verify Ribbon tab & all 19 button icons exist in staged folder
   assert.ok(registeredToolbar, 'AddToolbarMenuItem must be called');
   const tab = registeredToolbar.tabs[0];
   assert.equal(tab.text, 'Tiện ích Excel');
-  assert.equal(tab.items.length, 18);
+  assert.equal(tab.items.length, 19);
   for (const item of tab.items) {
     assert.equal(item.type, 'big-button', `Missing big-button type on ONLYOFFICE item: ${item.id}`);
     const iconPath = path.join(ooStageDir, item.icons);

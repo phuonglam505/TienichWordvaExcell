@@ -1139,6 +1139,149 @@
     }
   };
 
+  // =========================================================================
+  // 11. UpdateService (GitHub raw latest.json + Releases API fallback)
+  // =========================================================================
+  const UpdateService = {
+    MANIFEST_URL: 'https://raw.githubusercontent.com/phuonglam505/TienichWordvaExcell/main/latest.json',
+    FALLBACK_API_URL: 'https://api.github.com/repos/phuonglam505/TienichWordvaExcell/releases/tags/addin',
+    RELEASE_DOWNLOAD_BASE: 'https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/',
+    CHECK_INTERVAL_MS: 24 * 60 * 60 * 1000,
+
+    parseVersionParts(value) {
+      const p = String(value == null ? '' : value).trim().replace(/^[vV]/, '').split('.');
+      if (p.length < 2 || p.length > 4) throw new Error('Định dạng phiên bản không hợp lệ: ' + value);
+      const r = [0, 0, 0, 0];
+      if (p[0].length === 6 && TextTools.isDigitsOnly(p[0])) {
+        r[0] = Number(p[0].slice(0, 4));
+        r[1] = Number(p[0].slice(4, 6));
+        r[2] = Number(p[1]);
+        if (p.length > 2) r[3] = Number(p[2]);
+      } else {
+        for (let i = 0; i < p.length; i++) r[i] = Number(p[i]);
+      }
+      if (r.some(x => !Number.isFinite(x))) throw new Error('Định dạng phiên bản không hợp lệ: ' + value);
+      return r;
+    },
+
+    compareVersions(left, right) {
+      const a = UpdateService.parseVersionParts(left);
+      const b = UpdateService.parseVersionParts(right);
+      for (let i = 0; i < 4; i++) {
+        if (a[i] > b[i]) return 1;
+        if (a[i] < b[i]) return -1;
+      }
+      return 0;
+    },
+
+    formatDisplayVersion(raw) {
+      const s = String(raw == null ? '' : raw).trim().replace(/^[vV]/, '');
+      if (!s) return AppInfo.displayVersion;
+      const p = s.split('.');
+      if (p.length >= 2 && p[0].length === 6 && TextTools.isDigitsOnly(p[0])) {
+        return p[0].slice(0, 4) + '.' + p[0].slice(4, 6) + '.' + p[1];
+      }
+      return s;
+    },
+
+    isNewerAvailable(latest, current) {
+      try {
+        return UpdateService.compareVersions(latest, current || AppInfo.version) > 0;
+      } catch (_) {
+        return false;
+      }
+    },
+
+    parseManifest(jsonInput, hostKind) {
+      const data = typeof jsonInput === 'string' ? JSON.parse(jsonInput) : jsonInput;
+      if (!data || typeof data !== 'object') throw new Error('Tệp latest.json không hợp lệ.');
+      const kind = String(hostKind || 'wps').toLowerCase();
+      const isOo = kind === 'onlyoffice';
+
+      const latestVersion = String(
+        (isOo ? data.onlyofficeVersion : data.wpsVersion) || data.excelVersion || ''
+      ).trim();
+      const installer = String(
+        (isOo ? data.onlyofficeInstaller : data.wpsInstaller) ||
+        (isOo ? ('CaiDat-TienIchExcel-OnlyOffice-' + latestVersion + '-Setup.exe') : ('CaiDat-TienIchExcel-WPS-' + latestVersion + '-Setup.exe'))
+      ).trim();
+      const sha256 = String((isOo ? data.onlyofficeSha256 : data.wpsSha256) || '').trim().toLowerCase();
+      const notes = String((isOo ? data.onlyofficeNotes : data.wpsNotes) || data.excelNotes || '').trim();
+
+      if (!latestVersion) throw new Error('Thiếu thông tin phiên bản mới trong latest.json.');
+      const downloadUrl = /^https?:\/\//i.test(installer)
+        ? installer
+        : UpdateService.RELEASE_DOWNLOAD_BASE + encodeURIComponent(installer);
+
+      return {
+        currentVersion: AppInfo.version,
+        latestVersion,
+        displayCurrent: AppInfo.displayVersion,
+        displayLatest: UpdateService.formatDisplayVersion(latestVersion),
+        hasUpdate: UpdateService.isNewerAvailable(latestVersion, AppInfo.version),
+        installer,
+        downloadUrl,
+        sha256,
+        notes,
+        publishedAt: String(data.publishedAt || ''),
+        checkedAt: Date.now()
+      };
+    },
+
+    parseGitHubReleaseFallback(releaseInput, hostKind) {
+      const rel = typeof releaseInput === 'string' ? JSON.parse(releaseInput) : releaseInput;
+      const assets = rel && Array.isArray(rel.assets) ? rel.assets : [];
+      const isOo = String(hostKind || 'wps').toLowerCase() === 'onlyoffice';
+      const re = isOo
+        ? /^CaiDat-TienIchExcel-OnlyOffice-([0-9.]+)-Setup\.exe$/i
+        : /^CaiDat-TienIchExcel-WPS-([0-9.]+)-Setup\.exe$/i;
+
+      let best = null;
+      for (const a of assets) {
+        const m = re.exec(String(a.name || ''));
+        if (!m) continue;
+        if (!best || UpdateService.compareVersions(m[1], best.ver) > 0) {
+          best = { ver: m[1], name: a.name, url: a.browser_download_url || (UpdateService.RELEASE_DOWNLOAD_BASE + a.name) };
+        }
+      }
+      if (!best) throw new Error('Không tìm thấy bộ cài phù hợp trên GitHub Releases.');
+      return {
+        currentVersion: AppInfo.version,
+        latestVersion: best.ver,
+        displayCurrent: AppInfo.displayVersion,
+        displayLatest: UpdateService.formatDisplayVersion(best.ver),
+        hasUpdate: UpdateService.isNewerAvailable(best.ver, AppInfo.version),
+        installer: best.name,
+        downloadUrl: best.url,
+        sha256: '',
+        notes: String(rel.name || '').trim(),
+        publishedAt: String(rel.published_at || ''),
+        checkedAt: Date.now()
+      };
+    },
+
+    async checkForUpdates(hostKind, fetchImpl) {
+      const fetcher = fetchImpl || (typeof fetch === 'function' ? fetch : null);
+      if (!fetcher) throw new Error('Không có trình kết nối mạng để kiểm tra cập nhật.');
+      const errs = [];
+      try {
+        const r1 = await fetcher(UpdateService.MANIFEST_URL + '?t=' + Date.now());
+        if (r1.ok) return UpdateService.parseManifest(await r1.json(), hostKind);
+        errs.push('Manifest HTTP ' + r1.status);
+      } catch (e) {
+        errs.push('Manifest: ' + (e && e.message ? e.message : String(e)));
+      }
+      try {
+        const r2 = await fetcher(UpdateService.FALLBACK_API_URL);
+        if (r2.ok) return UpdateService.parseGitHubReleaseFallback(await r2.json(), hostKind);
+        errs.push('GitHub API HTTP ' + r2.status);
+      } catch (e) {
+        errs.push('GitHub API: ' + (e && e.message ? e.message : String(e)));
+      }
+      throw new Error('Không kiểm tra được bản cập nhật (' + errs[0] + ').');
+    }
+  };
+
   return {
     AppInfo,
     TextTools,
@@ -1150,6 +1293,7 @@
     TranslationService,
     CurrencyService,
     MstLookupService,
-    CompareTablesEngine
+    CompareTablesEngine,
+    UpdateService
   };
 });
