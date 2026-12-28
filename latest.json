@@ -9,13 +9,13 @@
     "excelNotes":  "Phiên bản 2027.01.01 (C# Excel-DNA .xll 32/64-bit): 15 công thức UDF có IntelliSense, VietQR xem trước SVG, tỷ giá Vietcombank, tra MST/địa chỉ/CCCD, tương thích chạy song song không báo lỗi trên WPS.",
     "suiteInstaller":  "CaiDat-TienIchOffice-202701.01-Setup.exe",
     "suiteSha256":  "96bb3e8133df053d9d14304baae2410c262b66eee83d06384836c20423c12b69",
-    "wpsVersion":  "202701.02",
-    "wpsInstaller":  "CaiDat-TienIchExcel-WPS-202701.02-Setup.exe",
-    "wpsSha256":  "e6628a1e2e27b55dbf3daa38c87f6fee6440375f8421ce36c5d1d9e922b575b1",
-    "wpsNotes":  "[Bản thử nghiệm cập nhật v2027.01.02] Kiểm tra luồng tự động phát hiện bản mới, đổi nhãn Ribbon \u0027Có bản mới!\u0027 và bộ cài tự chờ đóng WPS.",
+    "wpsVersion":  "202701.01",
+    "wpsInstaller":  "CaiDat-TienIchExcel-WPS-202701.01-Setup.exe",
+    "wpsSha256":  "f87eb84fbd0e765e6ccf97b848982f0506f7be4040cf62e4b4968757ae83feac",
+    "wpsNotes":  "Phiên bản 2027.01.01 cho WPS Spreadsheets: tab Ribbon Tiện ích, bảng 13 mục tách biệt, tra MST \u0026 tạo mã vạch/QR 1 chạm sang ô phải, tỷ giá Vietcombank tự tải, tự động kiểm tra cập nhật 24h \u0026 chế độ bộ cài tự chờ đóng WPS.",
     "onlyofficeVersion":  "202701.01",
     "onlyofficeInstaller":  "CaiDat-TienIchExcel-OnlyOffice-202701.01-Setup.exe",
     "onlyofficeSha256":  "1132434511c911fe21f29cd616feee02bb9344c5bd65205e0f33791d44500e09",
     "onlyofficeNotes":  "Phiên bản 2027.01.01 cho ONLYOFFICE Spreadsheets: tab Ribbon Tiện ích Excel, 13 công thức UDF ngoại tuyến và kiểm tra cập nhật tự động.",
-    "publishedAt":  "2026-12-28T04:22:30Z"
+    "publishedAt":  "2026-12-28T04:16:57Z"
 }
