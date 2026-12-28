@@ -1,0 +1,127 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="OnAddinLoad">
+  <ribbon startFromScratch="false">
+    <tabs>
+      <tab id="tabTienIchExcel" label="Tiện ích">
+        <group id="grpNumber" label="Đổi số &amp;&amp; Tỷ giá">
+          <button id="btnNumVN" label="Đọc số VN" size="large" onAction="OnAction" getImage="GetImage"
+                  screentip="Đọc số thành chữ Tiếng Việt"
+                  supertip="Cách dùng: Chọn cột chứa số nguyên rồi bấm Đọc số VN. Kết quả tự ghi sang cột bên phải theo Đơn vị số đã chọn (hoặc gõ =DOCSO(A2))." />
+          <button id="btnNumEN" label="Đọc số EN" size="large" onAction="OnAction" getImage="GetImage"
+                  screentip="Đọc số thành chữ Tiếng Anh"
+                  supertip="Cách dùng: Chọn cột chứa số nguyên rồi bấm Đọc số EN. Kết quả tự ghi sang cột bên phải theo Đơn vị số đã chọn (hoặc gõ =DOCSOEN(A2))." />
+          <menu id="mnuNumberUnit" label="Đơn vị số" size="large" getImage="GetImage"
+                screentip="Chọn đơn vị đọc số mặc định"
+                supertip="Cách dùng: Chọn Đồng (VNĐ), Chỉ đọc số (không kèm đơn vị), hoặc Đô la Mỹ (USD) trước khi bấm Đọc số VN / EN.">
+            <button id="unitDong" label="Đồng (VNĐ)" onAction="OnAction" getImage="GetImage"
+                    screentip="Đơn vị Đồng (VNĐ)"
+                    supertip="Đọc số kèm hậu tố &quot;đồng.&quot; / &quot;dong.&quot; (VD: Một triệu đồng.)." />
+            <button id="unitNumber" label="Chỉ đọc số" onAction="OnAction" getImage="GetImage"
+                    screentip="Chỉ đọc số bình thường"
+                    supertip="Đọc số thuần túy, không kèm đơn vị tiền tệ (VD: Một triệu)." />
+            <button id="unitUSD" label="Đô la Mỹ (USD)" onAction="OnAction" getImage="GetImage"
+                    screentip="Đơn vị Đô la Mỹ (USD)"
+                    supertip="Đọc số kèm hậu tố &quot;đô la Mỹ.&quot; / &quot;US dollars.&quot;." />
+          </menu>
+          <button id="btnViewRates" label="Xem tỷ giá" size="large" onAction="OnAction" getImage="GetImage"
+                  screentip="Bảng tỷ giá ngoại tệ Vietcombank"
+                  supertip="Cách dùng: Bấm để mở bảng tỷ giá Vietcombank mới nhất, tìm kiếm ngoại tệ, sao chép hoặc ghi thẳng ra trang tính mới." />
+        </group>
+
+        <group id="grpText" label="Xử lý văn bản">
+          <menu id="mnuDoiCase" label="Đổi chữ hoa" size="large" getImage="GetImage"
+                screentip="Đổi kiểu chữ hoa / thường"
+                supertip="Cách dùng: Quét chọn các ô văn bản rồi chọn CHỮ HOA, chữ thường, Hoa đầu câu hoặc Hoa Đầu Từ.">
+            <button id="btnInHoa" label="CHỮ HOA" onAction="OnAction" getImage="GetImage"
+                    screentip="Đổi sang CHỮ HOA"
+                    supertip="Cách dùng: Chọn vùng ô văn bản rồi bấm để chuyển toàn bộ sang CHỮ IN HOA." />
+            <button id="btnInThuong" label="chữ thường" onAction="OnAction" getImage="GetImage"
+                    screentip="Đổi sang chữ thường"
+                    supertip="Cách dùng: Chọn vùng ô văn bản rồi bấm để chuyển toàn bộ sang chữ thường." />
+            <button id="btnSentenceCase" label="Hoa đầu câu" onAction="OnAction" getImage="GetImage"
+                    screentip="Viết hoa đầu câu"
+                    supertip="Cách dùng: Chọn vùng ô văn bản rồi bấm để tự động viết hoa chữ cái đầu mỗi câu." />
+            <button id="btnDauMoiTu" label="Hoa Đầu Từ" onAction="OnAction" getImage="GetImage"
+                    screentip="Viết Hoa Đầu Mỗi Từ"
+                    supertip="Cách dùng: Chọn cột họ tên hoặc tiêu đề rồi bấm để viết hoa chữ cái đầu mỗi từ." />
+          </menu>
+          <button id="btnXoaDau" label="Bỏ dấu TV" size="normal" onAction="OnAction" getImage="GetImage"
+                  screentip="Xóa dấu tiếng Việt"
+                  supertip="Cách dùng: Chọn các ô tiếng Việt rồi bấm để bỏ toàn bộ dấu (kể cả Đ/đ → D/d). Công thức: =BODAU(A2)." />
+          <button id="btnClean" label="Làm sạch" size="normal" onAction="OnAction" getImage="GetImage"
+                  screentip="Làm sạch văn bản"
+                  supertip="Cách dùng: Chọn các ô cần chuẩn hóa rồi bấm để xóa khoảng trắng thừa, tab, xuống dòng và ký tự ẩn. Công thức: =LAMSACHTEXT(A2)." />
+          <button id="btnTachTen" label="Tách họ tên" size="normal" onAction="OnAction" getImage="GetImage"
+                  screentip="Tách Họ đệm và Tên"
+                  supertip="Cách dùng: Chọn cột họ tên đầy đủ rồi bấm. Họ đệm và Tên sẽ ghi sang 2 cột bên phải. Công thức: =TACHHODEM(A2), =TACHTEN(A2)." />
+          <button id="btnUniKey" label="Đổi bảng mã" size="large" onAction="OnAction" getImage="GetImage"
+                  screentip="Đổi bảng mã TCVN3 / VNI sang Unicode"
+                  supertip="Cách dùng: Chọn vùng chữ lỗi font (.VnTime, VNI-Times), bấm Đổi bảng mã → chọn bảng mã nguồn rồi bấm Chuyển vùng chọn sang Unicode." />
+        </group>
+
+        <group id="grpAdmin" label="Hành chính &amp;&amp; Tra cứu">
+          <button id="btnLookupMST" label="Tra cứu MST" size="large" onAction="OnAction" getImage="GetImage"
+                  screentip="Tra cứu Mã số thuế doanh nghiệp"
+                  supertip="Cách dùng: Chọn 1 ô hoặc cột chứa MST (10 hoặc 13 số) rồi bấm Tra cứu MST → tự động điền Tên công ty &amp; Địa chỉ sang 2 ô kế bên phải (tối đa 50 mã/lần)." />
+          <button id="btnCheckCCCD" label="Phân tích CCCD" size="large" onAction="OnAction" getImage="GetImage"
+                  screentip="Phân tích cấu trúc CCCD 12 số"
+                  supertip="Cách dùng: Chọn cột chứa số CCCD 12 chữ số rồi bấm để tách Giới tính, Năm sinh và Tỉnh/TP sang 3 cột bên phải (hoặc dùng =KIEMTRACCCD, =CCCD_TINHTHANH)." />
+          <button id="btnConvertAddress" label="Địa chỉ cũ → mới" size="large" onAction="OnAction" getImage="GetImage"
+                  screentip="Chuyển địa chỉ hành chính cũ sang mới (ngoại tuyến)"
+                  supertip="Cách dùng: Chọn cột địa chỉ cũ (hoặc mã xã 5 số) rồi bấm Chuyển cột ô đang chọn / Xuất báo cáo. Dùng dữ liệu 11.963 dòng 2024–2025." />
+        </group>
+
+        <group id="grpCodes" label="VietQR &amp;&amp; Mã vạch">
+          <button id="btnVietQR" label="Tạo VietQR" size="large" onAction="OnAction" getImage="GetImage"
+                  screentip="Tạo &amp; xem trước mã thanh toán VietQR"
+                  supertip="Cách dùng: Chọn ô đặt QR, bấm Tạo VietQR → chọn ngân hàng, nhập STK, số tiền, nội dung → Xem trước QR rồi bấm Chèn vào bảng tính." />
+          <menu id="mnuBarcodes" label="Mã vạch / QR" size="large" getImage="GetImage"
+                screentip="Tạo mã vạch &amp; QR chèn ngay vào ô bên phải"
+                supertip="Cách dùng: Chọn 1 hoặc nhiều ô dữ liệu rồi bấm chọn loại mã (QR tiếng Việt, Code 128, Code 39, EAN-13) — mã sẽ tự tạo và chèn ngay vào ô kế bên phải.">
+            <button id="btnQRCode" label="QR tiếng Việt (UTF-8)" onAction="OnAction" getImage="GetImage"
+                    screentip="Chèn QR tiếng Việt sang ô bên phải"
+                    supertip="Cách dùng: Chọn 1 hoặc nhiều ô dữ liệu rồi bấm → tự tạo mã QR tiếng Việt (UTF-8) và chèn ngay vào ô kế bên phải." />
+            <button id="btnCode128" label="Mã vạch Code 128" onAction="OnAction" getImage="GetImage"
+                    screentip="Chèn Code 128 sang ô bên phải"
+                    supertip="Cách dùng: Chọn ô dữ liệu (ASCII không dấu, số, mã hàng) rồi bấm → tự tạo mã vạch Code 128 và chèn ngay vào ô kế bên phải." />
+            <button id="btnCode39" label="Mã vạch Code 39" onAction="OnAction" getImage="GetImage"
+                    screentip="Chèn Code 39 sang ô bên phải"
+                    supertip="Cách dùng: Chọn ô dữ liệu (A-Z, 0-9, - . $ / + %) rồi bấm → tự tạo mã vạch Code 39 và chèn ngay vào ô kế bên phải." />
+            <button id="btnEAN13" label="Mã vạch EAN-13" onAction="OnAction" getImage="GetImage"
+                    screentip="Chèn EAN-13 sang ô bên phải"
+                    supertip="Cách dùng: Chọn ô chứa mã 12 hoặc 13 chữ số hợp lệ rồi bấm → tự tạo mã vạch EAN-13 và chèn ngay vào ô kế bên phải." />
+            <button id="btnClearBarcode" label="Xóa mã vạch / QR" onAction="OnAction" getImage="GetImage"
+                    screentip="Xóa mã vạch / QR do Tiện ích tạo"
+                    supertip="Cách dùng: Chọn các ô dữ liệu nguồn (hoặc ô chứa hình mã) rồi bấm để xóa sạch hình mã vạch/QR tương ứng." />
+            <button id="btnOpenBarcodePanel" label="Tùy chỉnh &amp;&amp; Xem trước..." onAction="OnAction" getImage="GetImage"
+                    screentip="Mở bảng Mã vạch / QR bên phải"
+                    supertip="Mở bảng Mã vạch / QR để nhập nội dung thủ công, xem trước trực tiếp rồi chèn vào ô đang chọn hoặc ô bên phải." />
+          </menu>
+        </group>
+
+        <group id="grpTools" label="Dịch &amp;&amp; Công cụ">
+          <button id="btnTranslateSelection" label="Dịch ngôn ngữ" size="large" onAction="OnAction" getImage="GetImage"
+                  screentip="Dịch văn bản vùng đang chọn"
+                  supertip="Cách dùng: Chọn cột văn bản cần dịch, chọn ngôn ngữ nguồn/đích (MyMemory / Google web) rồi bấm Dịch cột ô đang chọn — bản dịch ghi sang cột phải." />
+          <button id="btnCompareTables" label="Đối chiếu bảng" size="large" onAction="OnAction" getImage="GetImage"
+                  screentip="Đối chiếu hai bảng dữ liệu theo cột khóa"
+                  supertip="Cách dùng: Chọn Bảng A → Nạp vào Bảng A, chọn Bảng B → Nạp vào Bảng B, chọn cột khóa rồi bấm Đối chiếu để xuất sheet báo cáo DoiChieu." />
+          <button id="btnExportPDF" label="Xuất PDF" size="normal" onAction="OnAction" getImage="GetImage"
+                  screentip="Xuất vùng đang chọn ra PDF"
+                  supertip="Cách dùng: Quét chọn vùng bảng tính cần xuất rồi bấm Xuất PDF và chọn nơi lưu tệp." />
+          <button id="btnPrintSelection" label="In vùng chọn" size="normal" onAction="OnAction" getImage="GetImage"
+                  screentip="Đặt vùng in &amp; xem trước khi in"
+                  supertip="Cách dùng: Quét chọn vùng cần in rồi bấm In vùng chọn để tự đặt PrintArea và mở xem trước khi in." />
+          <button id="btnUndoAddin" label="Hoàn tác" size="normal" onAction="OnAction" getImage="GetImage"
+                  screentip="Hoàn tác thao tác của Tiện ích"
+                  supertip="Cách dùng: Bấm để khôi phục lại dữ liệu trước thao tác vừa thực hiện của Tiện ích (lưu tối đa 20 bước gần nhất)." />
+          <button id="btnFormulas" label="HD Công thức" size="large" onAction="OnAction" getImage="GetImage"
+                  screentip="Hướng dẫn sử dụng 15 công thức bảng tính"
+                  supertip="Cách dùng: Bấm để xem cú pháp, tham số, ví dụ và chèn mẫu nhanh cho 15 hàm (=DOCSO, =DIACHIMOI, =KIEMTRACCCD, =BODAU, =DICH, =DICHTRANGTHAI...)." />
+          <button id="btnAbout" label="Giới thiệu" size="large" onAction="OnAction" getImage="GetImage"
+                  screentip="Thông tin Tiện ích Việt Nam"
+                  supertip="Xem phiên bản, tác giả Hồ Phương Lâm, liên kết website phuonglam505.github.io và mã nguồn GitHub." />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

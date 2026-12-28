@@ -1,0 +1,8 @@
+ONLYOFFICE Plugin SDK bootstrap
+
+This package includes plugins.js from ONLYOFFICE/sdkjs-plugins, the official ONLYOFFICE plugin SDK repository:
+https://github.com/ONLYOFFICE/sdkjs-plugins
+
+The bundled file retains its upstream copyright and license header and is distributed under GNU AGPL version 3. License text: https://www.gnu.org/licenses/agpl-3.0.txt
+
+The SDK bootstrap is loaded synchronously before the add-in code so the plugin lifecycle callbacks are registered before the editor initializes the plugin. This also makes Ribbon registration work without relying on a network connection or a race with the page load event.

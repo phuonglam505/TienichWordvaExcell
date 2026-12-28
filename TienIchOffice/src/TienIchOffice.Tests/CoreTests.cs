@@ -264,5 +264,25 @@ namespace TienIchOffice.Tests
             Assert.Equal("Nâng cấp giao diện mới", manifest.ReleaseNotes);
             Assert.True(UpdateClient.IsNewerAvailable(manifest.LatestVersion, "202611.05"));
         }
+
+        [Fact]
+        public void Currency_GetRateValueFromTable_SupportsAllRateTypes()
+        {
+            const string xml = "<ExrateList><DateTime>12/28/2026 9:50:01 AM</DateTime>" +
+                               "<Exrate CurrencyCode=\"USD\" CurrencyName=\"US DOLLAR\" Buy=\"25,660.00\" Transfer=\"25,690.00\" Sell=\"26,070.00\" />" +
+                               "<Exrate CurrencyCode=\"KWD\" CurrencyName=\"KUWAITI DINAR\" Buy=\"-\" Transfer=\"83,000.00\" Sell=\"86,500.00\" />" +
+                               "</ExrateList>";
+            var table = CurrencyService.ParseBankXml(xml);
+
+            Assert.Equal(26070.0, CurrencyService.GetRateValueFromTable(table, "USD", "sell"));
+            Assert.Equal(26070.0, CurrencyService.GetRateValueFromTable(table, "usd", "bán"));
+            Assert.Equal(25660.0, CurrencyService.GetRateValueFromTable(table, "USD", "buy"));
+            Assert.Equal(25660.0, CurrencyService.GetRateValueFromTable(table, "USD", "mua"));
+            Assert.Equal(25690.0, CurrencyService.GetRateValueFromTable(table, "USD", "transfer"));
+            Assert.Equal(25690.0, CurrencyService.GetRateValueFromTable(table, "USD", "ck"));
+            Assert.Null(CurrencyService.GetRateValueFromTable(table, "KWD", "buy"));
+            Assert.Null(CurrencyService.GetRateValueFromTable(table, "XXX", "sell"));
+            Assert.Throws<ArgumentException>(() => CurrencyService.GetRateValueFromTable(table, "USD", "invalid"));
+        }
     }
 }

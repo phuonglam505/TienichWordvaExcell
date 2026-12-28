@@ -7,7 +7,7 @@ using TienIchOffice.Core.Translation;
 namespace TienIchExcel
 {
     /// <summary>
-    /// All 15 native XLL worksheet functions (UDFs) from v202611.05 with Excel-DNA IntelliSense.
+    /// All 15 native XLL worksheet functions (UDFs) with Excel-DNA IntelliSense.
     /// </summary>
     public static class ExcelFunctions
     {

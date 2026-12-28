@@ -1,6 +1,8 @@
 bin/
 obj/
+build/
 dist/
+src/TienIchOffice.WebCore/data/
 .vs/
 *.user
 *.suo

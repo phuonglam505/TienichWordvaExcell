@@ -102,3 +102,24 @@ Khi gõ dấu `=` trên thanh công thức, Excel sẽ tự gợi ý tên hàm v
 - **Kiểm tra cập nhật**: Add-in tự kiểm tra nền nhẹ nhàng mỗi 24 giờ; khi có bản mới, nút Cập nhật trên Ribbon sẽ đổi nhãn sang **`Có bản mới!`**. Bấm vào nút để xem ghi chú phát hành, tải bộ cài có kiểm tra **SHA-256** và tự động cập nhật sau khi đóng Office.
 - **Gỡ cài đặt**: Đóng Word/Excel, chạy lại bộ cài `.exe` và chọn **Gỡ cài đặt**. Cấu hình cá nhân được giữ lại an toàn.
 - **Chưa thấy tab trên Ribbon?**: Đóng hẳn Office rồi chạy lại bộ cài để tự động đăng ký lại và khôi phục `DisabledItems`. Nếu vẫn cần hỗ trợ, gửi báo lỗi tại [GitHub Issues](https://github.com/phuonglam505/TienichWordvaExcell/issues).
+
+
+---
+
+## Phiên bản dành cho WPS Spreadsheets (`v202701.01`)
+
+### Cài đặt nhanh 1 chạm
+1. Lưu bảng tính và đóng hẳn WPS Office (chuột phải biểu tượng WPS ở khay hệ thống → **Thoát / Exit**).
+2. Tải và chạy **[CaiDat-TienIchExcel-WPS-202701.01-Setup.exe](https://github.com/phuonglam505/TienichWordvaExcell/releases/download/addin/CaiDat-TienIchExcel-WPS-202701.01-Setup.exe)** → bấm **Cài đặt / Cập nhật**.
+3. Bộ cài tự giải nén add-in vào `%AppData%\kingsoft\wps\jsaddons\TienIchExcelVN_202701.01\`, gộp an toàn `jsplugins.xml` & `publish.xml` (giữ nguyên các add-in khác) và tự đồng bộ tệp `.xll` nếu máy có cài bản Excel.
+4. Mở lại WPS Spreadsheets → chọn tab **Tiện ích** trên thanh Ribbon.
+
+![Thanh Ribbon Tiện ích trên WPS Spreadsheets](screenshots/wps-ribbon.png)
+
+### Các thao tác nhanh 1 chạm trên WPS Spreadsheets
+- **Đọc số VN / EN**: Chọn cột số → chọn **Đơn vị số** (*Đồng*, *Chỉ đọc số*, *USD*) → bấm **Đọc số VN / EN** (tự ghi sang cột bên phải).
+- **Tra cứu MST 1 chạm**: Chọn 1 ô hoặc cả cột MST (tối đa 50 mã) → bấm **Tra cứu MST** → tự động điền **Tên công ty** và **Địa chỉ** vào 2 ô kế bên phải.
+- **Mã vạch / QR 1 chạm**: Chọn 1 ô hoặc cột dữ liệu → bấm **Mã vạch / QR** → chọn *QR tiếng Việt*, *Code 128*, *Code 39* hoặc *EAN-13* → tự chèn hình sang ô kế bên phải và tự nới chiều cao dòng.
+- **Bảng tác vụ bên phải tách biệt 13 mục**: *Đọc số, Văn bản, Đổi bảng mã, VietQR, Mã vạch / QR, Tra MST, Địa chỉ, CCCD, Tỷ giá, Đối chiếu, Dịch, Công thức, Giới thiệu*, kèm khung hướng dẫn & công thức mẫu ngay bên dưới mỗi mục.
+
+![Bảng tác vụ 13 mục tách biệt trên WPS Spreadsheets](screenshots/wps-panel.png)

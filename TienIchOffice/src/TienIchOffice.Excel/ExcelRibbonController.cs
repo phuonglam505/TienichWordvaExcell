@@ -17,6 +17,10 @@ namespace TienIchExcel
     [ComVisible(true)]
     public sealed class ExcelRibbonController : ExcelRibbon
     {
+        // Manual constructor prevents Excel-DNA from auto-loading the COM Ribbon on WPS Spreadsheets.
+        // ExcelAddIn.AutoOpen() loads it explicitly only when running inside Microsoft Excel.
+        internal ExcelRibbonController(bool manualLoad) { }
+
         IRibbonUI _ribbon;
         readonly Dictionary<string, Bitmap> _iconCache = new Dictionary<string, Bitmap>(StringComparer.OrdinalIgnoreCase);
 

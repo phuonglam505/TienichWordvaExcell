@@ -1,10 +1,12 @@
 using System;
+using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ExcelDna.Integration;
 using ExcelDna.IntelliSense;
+using ExcelDna.Logging;
 using TienIchOffice.Core;
 using TienIchOffice.Core.Settings;
 using TienIchOffice.Core.UI;
@@ -26,6 +28,20 @@ namespace TienIchExcel
         public static bool HasNewUpdate { get; private set; }
         public static event Action UpdateBadgeChanged;
 
+        public static bool IsWpsHost()
+        {
+            try
+            {
+                string proc = Process.GetCurrentProcess().ProcessName;
+                return string.Equals(proc, "et", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(proc, "wps", StringComparison.OrdinalIgnoreCase);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         public static void ReloadPreferences()
         {
             Preferences = AppPreferences.Load(OfficeHostKind.Excel);
@@ -40,6 +56,17 @@ namespace TienIchExcel
         public void AutoOpen()
         {
             Preferences = AppPreferences.Load(OfficeHostKind.Excel);
+
+            if (IsWpsHost())
+            {
+                // WPS Spreadsheets loads Excel's XLL registry entries for UDFs (=DOCSO, =DIACHIMOI, ...)
+                // but does not support Excel-DNA's COM Ribbon helper. Keep UDFs active silently and let
+                // the dedicated WPS JS Add-in provide the Ribbon & TaskPane without any error dialog.
+                try { LogDisplay.Clear(); LogDisplay.Hide(); } catch { }
+                return;
+            }
+
+            try { ExcelComAddInHelper.LoadComAddIn(new ExcelRibbonController(true)); } catch { }
             try { IntelliSenseServer.Install(); } catch { }
 
             // Quiet, throttled (24h) background update check
@@ -69,6 +96,7 @@ namespace TienIchExcel
 
         public void AutoClose()
         {
+            if (IsWpsHost()) return;
             try { IntelliSenseServer.Uninstall(); } catch { }
         }
     }

@@ -1,0 +1,27 @@
+{
+  "name": "Tiện ích Excel Việt Nam",
+  "offered": "Hồ Phương Lâm",
+  "guid": "asc.{8BA3C1D5-61D8-4E7E-8F44-6C5F2F2131A9}",
+  "version": "2027.01.01",
+  "description": "Bộ tiện ích Excel Việt Nam cho ONLYOFFICE Spreadsheets: 13 công thức UDF (=DOCSO, =DIACHIMOI, =BODAU, =CCCD_*...), VietQR xem trước trực tiếp, tỷ giá Vietcombank, tra MST, đối chiếu hai bảng và dịch ngôn ngữ.",
+  "variations": [
+    {
+      "description": "Thêm tab Tiện ích Excel và đăng ký công thức bảng tính khi mở ONLYOFFICE Spreadsheets.",
+      "url": "index.html",
+      "icons": [
+        "icon.png"
+      ],
+      "isViewer": false,
+      "EditorsSupport": [
+        "cell"
+      ],
+      "type": "background",
+      "initDataType": "none",
+      "buttons": [],
+      "events": [
+        "onToolbarMenuClick",
+        "onDocumentContentReady"
+      ]
+    }
+  ]
+}

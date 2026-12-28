@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TienIchOffice.WebSetup</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>portable</DebugType>
+    <!-- WebSetupMode: OnlyOffice (default) | Wps -->
+    <WebSetupMode Condition="'$(WebSetupMode)' == ''">OnlyOffice</WebSetupMode>
+    <SetupVersion Condition="'$(SetupVersion)' == ''">202701.01</SetupVersion>
+    <AssemblyName Condition="'$(WebSetupMode)' == 'OnlyOffice'">CaiDat-TienIchExcel-OnlyOffice-$(SetupVersion)-Setup</AssemblyName>
+    <AssemblyName Condition="'$(WebSetupMode)' == 'Wps'">CaiDat-TienIchExcel-WPS-$(SetupVersion)-Setup</AssemblyName>
+    <ApplicationIcon Condition="Exists('..\..\assets\branding\TienIchExcel.ico')">..\..\assets\branding\TienIchExcel.ico</ApplicationIcon>
+    <DefineConstants Condition="'$(WebSetupMode)' == 'OnlyOffice'">$(DefineConstants);WEBSETUP_ONLYOFFICE</DefineConstants>
+    <DefineConstants Condition="'$(WebSetupMode)' == 'Wps'">$(DefineConstants);WEBSETUP_WPS</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\dist\Web-Addins\TienIchExcel-OnlyOffice-v$(SetupVersion).plugin"
+                      Condition="'$(WebSetupMode)' == 'OnlyOffice' AND Exists('..\..\dist\Web-Addins\TienIchExcel-OnlyOffice-v$(SetupVersion).plugin')"
+                      LogicalName="Payload.Package.zip" />
+    <EmbeddedResource Include="..\..\dist\Web-Addins\TienIchExcel-WPS-v$(SetupVersion).zip"
+                      Condition="'$(WebSetupMode)' == 'Wps' AND Exists('..\..\dist\Web-Addins\TienIchExcel-WPS-v$(SetupVersion).zip')"
+                      LogicalName="Payload.Package.zip" />
+    <EmbeddedResource Include="..\TienIchOffice.Excel\bin\Release\net48\publish\TienIchExcel64-packed.xll"
+                      Condition="'$(WebSetupMode)' == 'Wps' AND Exists('..\TienIchOffice.Excel\bin\Release\net48\publish\TienIchExcel64-packed.xll')"
+                      LogicalName="Payload.TienIchExcel64.xll" />
+    <EmbeddedResource Include="..\TienIchOffice.Excel\bin\Release\net48\publish\TienIchExcel-packed.xll"
+                      Condition="'$(WebSetupMode)' == 'Wps' AND Exists('..\TienIchOffice.Excel\bin\Release\net48\publish\TienIchExcel-packed.xll')"
+                      LogicalName="Payload.TienIchExcel32.xll" />
+  </ItemGroup>
+</Project>

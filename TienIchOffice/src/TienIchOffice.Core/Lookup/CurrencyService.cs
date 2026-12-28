@@ -70,6 +70,38 @@ namespace TienIchOffice.Core.Lookup
             return table;
         }
 
+        public static double? GetRateValue(string currencyCode, string rateType = "sell")
+        {
+            var table = GetRates(forceRefresh: false);
+            return GetRateValueFromTable(table, currencyCode, rateType);
+        }
+
+        public static double? GetRateValueFromTable(CurrencyRateTable table, string currencyCode, string rateType = "sell")
+        {
+            if (table == null) return null;
+            string code = (currencyCode ?? "").Trim().ToUpperInvariant();
+            if (string.IsNullOrEmpty(code)) return null;
+
+            string mode = Text.VietnameseTextTools.StripAccents(rateType ?? "")
+                .Trim().ToLowerInvariant().Replace(" ", "").Replace("_", "").Replace("-", "");
+
+            var row = table.Rows.FirstOrDefault(r => string.Equals(r.Code, code, StringComparison.OrdinalIgnoreCase));
+            if (row == null) return null;
+
+            string raw;
+            if (string.IsNullOrEmpty(mode) || mode == "sell" || mode == "ban" || mode == "banra")
+                raw = row.Sell;
+            else if (mode == "buy" || mode == "cash" || mode == "mua" || mode == "muatm" || mode == "muatienmat")
+                raw = row.BuyCash;
+            else if (mode == "transfer" || mode == "ck" || mode == "muack" || mode == "muachuyenkhoan")
+                raw = row.BuyTransfer;
+            else
+                throw new ArgumentException("Loại tỷ giá không hợp lệ. Dùng: sell (bán), buy (mua TM), transfer (mua CK).");
+
+            if (string.IsNullOrEmpty(raw) || raw == "-") return null;
+            return ValidateRateNumber(raw);
+        }
+
         public static CurrencyRateTable ParseBankXml(string xml)
         {
             var doc = new XmlDocument { XmlResolver = null };
